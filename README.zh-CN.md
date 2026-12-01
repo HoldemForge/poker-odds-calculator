@@ -1,0 +1,56 @@
+# 扑克胜率计算器
+
+**免费的扑克胜率计算器，支持德州扑克、短牌（6+）和奥马哈。全部在浏览器里计算，可以像 App 一样安装，断网也能用。**
+
+**在线使用：https://holdemforge.com/zh/poker-odds-calculator/**
+
+[English](README.md)
+
+## 功能
+
+- **三种玩法**：德州扑克；短牌（36 张牌，同花大于葫芦，A-6-7-8-9 是最小的顺子）；奥马哈（每人 4 张手牌，必须正好用其中 2 张，加上公共牌里的 3 张）。
+- **2 到 9 位玩家**，可加翻牌、转牌、河牌和死牌。
+- **结果精确**：手牌已知时逐一计算所有可能的发牌。两人翻牌前，德州共 1,712,304 种，短牌 201,376 种，奥马哈 1,086,008 种。只有超过两百万种时才改用蒙特卡洛估算，页面上会写明。
+- **手牌范围**（德州和短牌）：`QQ+`、`AKs`、`ATs+`、`99-66`、`T9s-65s`，具体的一手牌如 `AsKs`，以及 `random`。
+- **不上传**：计算在你自己的设备上完成，选的牌不会离开设备，也不用注册。
+- **可安装、断网能用**：带 Web App 清单和 Service Worker，添加到主屏幕或桌面后，打开是全屏的，没有网络也照样能算。
+- **方便分享**：网址会记住玩法，如 `?game=short-deck`、`?game=omaha`。
+- **支持键盘**：选牌框里用方向键和回车，也可以直接输入，比如先按 A 再按 S，选黑桃 A。
+- **中英文**两个页面。
+- **体积小**：不用框架、不用打包工具，唯一的依赖是 [holdem-core](https://github.com/HoldemForge/holdem-core)，它本身零依赖。
+
+## 计算原理
+
+计算来自我们开源的扑克工具库 [holdem-core](https://github.com/HoldemForge/holdem-core)：手牌已知用 `calculateEquity`，有范围用 `calculateRangeEquity`，在 Web Worker 里运行，页面不会卡住。holdem-core 已对全部 133,784,560 种七张牌组合、全部短牌牌型做过穷举验证，奥马哈也和一份按「2 + 3」规则写的朴素实现做过对拍。
+
+## 本地开发
+
+需要 Node.js 20 或更高版本。
+
+```sh
+npm ci
+npm run dev        # 构建到 dist/，并在 http://localhost:8080/ 打开
+```
+
+`npm run build` 生成 `dist/`，目录结构与 holdemforge.com 上的网址一致：
+
+| 路径 | 内容 |
+|---|---|
+| `src/poker-odds-calculator/index.html` | 英文页 |
+| `src/zh/poker-odds-calculator/index.html` | 中文页 |
+| `src/calc/calc.js` | 计算器本体：玩法切换、选牌、范围、校验、结果、安装提示 |
+| `src/calc/worker.js` | 运行 holdem-core 的 Web Worker |
+| `src/calc/calc.css`、`src/calc/base.css` | 样式（`base.css` 是 HoldemForge 的通用外观） |
+| `src/calc/manifest-*.webmanifest` | Web App 清单，每种语言一份 |
+| `src/sw.js` | Service Worker 模板；构建时在每个页面旁写一份，带离线要缓存的文件清单和版本号 |
+| `scripts/build.mjs`、`scripts/serve.mjs` | 构建脚本，以及与线上相同安全策略（CSP）的本地服务器 |
+
+页面和脚本原样复制，再加上 `node_modules` 里 holdem-core 的 ES 模块。线上的安全策略不允许内联脚本和内联样式，本地服务器也一样，开发时就能发现会被拦下的写法。
+
+## 出自 HoldemForge
+
+我们是一家独立的小型扑克软件工作室。主要产品是 [HoldemForge](https://holdemforge.com/zh/)：一套可以自己部署的扑克俱乐部平台，完整源码，含德州扑克、短牌、奥马哈多人牌桌，私人俱乐部和管理后台，装在你自己的服务器上，用你自己的品牌。
+
+## 许可
+
+MIT © HoldemForge。字体 Cinzel、Source Sans 3 采用 SIL Open Font License 1.1（见 `src/calc/fonts/`）。

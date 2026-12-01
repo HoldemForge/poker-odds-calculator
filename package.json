@@ -6,8 +6,17 @@
   "license": "MIT",
   "author": "HoldemForge",
   "homepage": "https://holdemforge.com/poker-odds-calculator/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HoldemForge/poker-odds-calculator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HoldemForge/poker-odds-calculator/issues"
+  },
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
