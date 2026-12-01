@@ -14,6 +14,8 @@
 <link rel="icon" href="/calc/img/favicon.ico" sizes="32x32">
 <link rel="icon" href="/calc/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/calc/img/apple-touch-icon.png">
+<link rel="manifest" href="/calc/manifest-en.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Poker Odds">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HoldemForge">
 <meta property="og:url" content="https://holdemforge.com/poker-odds-calculator/">
@@ -96,6 +98,11 @@
         </div>
       </div>
     </div>
+
+    <div class="install" id="calc-install" hidden>
+      <p><b>Use it like an app.</b> <span id="calc-install-text">Install it on your phone or computer: it opens full screen and works offline.</span></p>
+      <button type="button" class="btn line" id="calc-install-btn" hidden>Install</button>
+    </div>
   </div>
 </div>
 
@@ -163,9 +170,10 @@ calculateRangeEquity(
 
 <section id="platform" class="more">
   <div class="wrap">
-    <h2>Made by HoldemForge</h2>
-    <p>We're a small, independent studio that builds poker software. Our main product is HoldemForge, a self-hosted Texas Hold'em club platform with full source code: multiplayer tables, private clubs and admin panels, deployed on your own server with one script.</p>
-    <a class="btn gold" href="/">See the platform</a>
+    <p class="kicker">From the makers of this calculator</p>
+    <h2>Run your own poker club</h2>
+    <p>HoldemForge is a self-hosted poker club platform with full source code: multiplayer tables for Texas Hold'em, Short Deck and Omaha, private clubs and admin panels, installed on your own server with one script and under your own brand.</p>
+    <div class="ways"><a class="btn gold" href="/">See the platform</a> <a class="btn line" href="/#contact">Contact us</a></div>
   </div>
 </section>
 </main>

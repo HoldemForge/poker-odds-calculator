@@ -66,6 +66,7 @@ const T = ZH
       rangeShort: (tok) => `「${tok}」要用到 2～5，短牌里没有`,
       needRangeShort: (n, tok) => `玩家 ${n} 的范围里「${tok}」要用到 2～5，短牌里没有这些牌。`,
       dropped: '短牌没有 2～5，已把这些牌拿掉。',
+      ios: '在 iPhone / iPad 上：点浏览器的「分享」，再点「添加到主屏幕」。打开是全屏的，断网也能用。',
       h1: { holdem: '德州扑克胜率计算器', 'short-deck': '短牌胜率计算器', omaha: '奥马哈胜率计算器' },
       note: {
         holdem: '',
@@ -119,6 +120,7 @@ const T = ZH
       rangeShort: (tok) => `“${tok}” needs a 2–5, and the short deck has none`,
       needRangeShort: (n, tok) => `Player ${n}’s range: “${tok}” needs a 2–5, and the short deck has none.`,
       dropped: 'The short deck has no 2s to 5s, so those cards were taken off.',
+      ios: 'On iPhone or iPad: tap Share in the browser, then Add to Home Screen. It opens full screen and works offline.',
       h1: { holdem: 'Texas Hold’em Odds Calculator', 'short-deck': 'Short Deck Odds Calculator', omaha: 'Omaha Odds Calculator' },
       note: {
         holdem: '',
@@ -912,6 +914,43 @@ root.addEventListener('keydown', (e) => {
 });
 elGo.addEventListener('click', calculate);
 elClear.addEventListener('click', clearAll);
+
+// ---------- install as an app ----------
+// The service worker (sw.js next to this page) keeps the page and its files for offline use.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register(location.pathname.replace(/[^/]*$/, '') + 'sw.js').catch(() => {});
+}
+const elInstall = $('#calc-install');
+const elInstallBtn = $('#calc-install-btn');
+const elInstallText = $('#calc-install-text');
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let installPrompt = null;
+if (elInstall && !installed()) {
+  // Chrome, Edge, Samsung Internet: the browser says when the page can be installed.
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    installPrompt = e;
+    elInstallBtn.hidden = false;
+    elInstall.hidden = false;
+  });
+  // iPhone / iPad have no install prompt: show the Add to Home Screen steps instead.
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) {
+    elInstallText.textContent = T.ios;
+    elInstall.hidden = false;
+  }
+  elInstallBtn.addEventListener('click', async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    const choice = await installPrompt.userChoice.catch(() => null);
+    installPrompt = null;
+    elInstallBtn.hidden = true;
+    if (choice && choice.outcome === 'accepted') elInstall.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => {
+    elInstall.hidden = true;
+  });
+}
 
 root.classList.add('ready');
 syncGame();
