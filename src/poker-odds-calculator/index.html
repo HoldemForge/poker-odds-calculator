@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Hold'em Odds Calculator, plus Short Deck and Omaha (Free) | HoldemForge</title>
+<meta name="description" content="Free poker odds calculator for Texas Hold'em, Short Deck (6+) and Omaha. Enter 2 to 9 hands or ranges such as QQ+ or AKs, plus an optional flop, turn or river, to see each hand's win, tie and equity in your browser.">
+<link rel="canonical" href="https://holdemforge.com/poker-odds-calculator/">
+<link rel="alternate" hreflang="en" href="https://holdemforge.com/poker-odds-calculator/">
+<link rel="alternate" hreflang="zh-Hans" href="https://holdemforge.com/zh/poker-odds-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://holdemforge.com/poker-odds-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#17100A">
+<link rel="icon" href="/calc/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="/calc/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/calc/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HoldemForge">
+<meta property="og:url" content="https://holdemforge.com/poker-odds-calculator/">
+<meta property="og:title" content="Poker Odds Calculator: Texas Hold'em, Short Deck and Omaha">
+<meta property="og:description" content="Enter 2 to 9 hands or ranges and an optional board to see each hand's win, tie and equity. Known hands are counted exactly, runout by runout.">
+<meta property="og:image" content="https://holdemforge.com/calc/img/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HoldemForge Texas Hold'em club platform with a seven-player table on a phone">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Poker Odds Calculator: Texas Hold'em, Short Deck and Omaha">
+<meta name="twitter:description" content="Enter 2 to 9 hands or ranges and an optional board to see each hand's win, tie and equity. Known hands are counted exactly, runout by runout.">
+<meta name="twitter:image" content="https://holdemforge.com/calc/img/og-en.jpg">
+<link rel="preload" href="/calc/fonts/cinzel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/calc/base.css">
+<link rel="stylesheet" href="/calc/calc.css">
+<link rel="modulepreload" href="/calc/holdem-core.js">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://holdemforge.com/#org","name":"HoldemForge","url":"https://holdemforge.com/","logo":"https://holdemforge.com/assets/img/icon-512.png"},
+ {"@type":"WebApplication","@id":"https://holdemforge.com/poker-odds-calculator/#app","name":"Poker Odds Calculator","alternateName":"Texas Hold'em Odds Calculator","url":"https://holdemforge.com/poker-odds-calculator/","description":"Calculates the win, tie and equity of 2 to 9 Texas Hold'em, Short Deck or Omaha hands, or Hold'em and Short Deck hand ranges, with an optional board and dead cards, enumerating every possible runout whenever it can.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and a modern web browser","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://holdemforge.com/#org"}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="HoldemForge home"><img src="/calc/img/logo-dark-bg.svg" alt="HoldemForge" width="1492" height="238"></a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="/#app">Screens</a>
+      <a class="hide-sm" href="/#features">Features</a>
+      <a class="hide-sm" href="/#deployment">Deployment</a>
+      <a class="hide-sm" href="/#included">What's included</a>
+      <a class="hide-sm" href="/poker-odds-calculator/" aria-current="page">Odds calculator</a>
+      <a class="lang" href="/zh/poker-odds-calculator/" hreflang="zh-Hans" lang="zh-CN">中文</a>
+      <a class="btn gold" href="/#contact">Contact us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="calc-top">
+  <div class="wrap">
+    <h1 id="calc-h1">Texas Hold’em Odds Calculator</h1>
+    <p class="sub">Texas Hold'em, Short Deck or Omaha: enter two to nine hands and, if you like, a flop, turn or river. See how often each hand wins or ties, and its share of the pot. Free, no sign-up, and exact for known hands.</p>
+
+    <fieldset class="games">
+      <legend>Game</legend>
+      <label><input type="radio" name="game" value="holdem" checked><span>Texas Hold'em</span></label>
+      <label><input type="radio" name="game" value="short-deck"><span>Short Deck</span></label>
+      <label><input type="radio" name="game" value="omaha"><span>Omaha</span></label>
+    </fieldset>
+    <p class="game-note" id="calc-note" hidden></p>
+
+    <div class="table" id="calc">
+      <noscript><p class="calc-noscript">The calculator needs JavaScript. Please turn it on to use it.</p></noscript>
+      <div class="felt-row">
+        <div class="felt-group">
+          <p class="glabel">Board</p>
+          <div class="board" id="calc-board"></div>
+        </div>
+        <div class="felt-group">
+          <p class="glabel">Dead cards <span>optional</span></p>
+          <div class="dead" id="calc-dead"></div>
+        </div>
+      </div>
+      <div class="seats" id="calc-seats"></div>
+      <div class="controls">
+        <div class="go">
+          <button type="button" class="btn gold" id="calc-go">Calculate</button>
+          <button type="button" class="btn line" id="calc-clear">Clear</button>
+        </div>
+        <p class="calc-status" id="calc-status" role="status"></p>
+        <div class="examples" id="calc-ex" role="group" aria-labelledby="ex-label">
+          <span id="ex-label">Load an example</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="how">
+      <div class="how-text">
+        <p>Pick two cards for each player and, if you want, the cards already on the board. When you press Calculate, the calculator deals every possible way the rest of the board can come, finds each player's best five-card hand on each of those boards, and counts who wins.</p>
+        <p>When the number of possible runouts is small enough, every one of them is checked and the result is exact. With every player's cards known, the largest case — two players before the flop — has 1,712,304 runouts, so results with known hands are always exact. holdem-core switches to a Monte Carlo estimate only above two million runouts: it deals 200,000 random boards instead, which usually lands within about 0.2 percentage points of the exact figure.</p>
+        <p><b>Short Deck</b> (also called 6+ Hold'em) is played with 36 cards: the 2s to 5s are taken out. A flush beats a full house, a straight still beats three of a kind, and the ace also plays low in A-6-7-8-9, the lowest straight. Two players before the flop have 201,376 runouts, so every Short Deck result with known hands is exact.</p>
+        <p>In <b>Omaha</b> each player gets four hole cards and must use exactly two of them with exactly three from the board, so four hearts in your hand with one on the board is not a flush. Two players before the flop have 1,086,008 runouts, still under the two-million limit, so Omaha results are exact too.</p>
+        <p>A player can also hold a range (Hold'em and Short Deck). Press Range on a seat and type standard notation: QQ+, AKs, ATs+, 99-66, T9s-65s, an exact hand such as AsKs, or random for any two cards. Combinations that share a card with the board, the dead cards or another player are left out, and every remaining one is equally likely. When there are few enough combinations they are still counted exactly; otherwise the calculator deals 200,000 random hands and boards, and the line under the table says which it did.</p>
+      </div>
+      <dl class="terms">
+        <div><dt>Equity</dt><dd>The share of the pot a hand gets on average: its outright wins plus its part of every split pot. All players' equities add up to 100%.</dd></div>
+        <div><dt>Win</dt><dd>How often the hand takes the whole pot by itself.</dd></div>
+        <div><dt>Tie</dt><dd>How often it splits the pot with one or more other hands.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <div><h3>How accurate are the results?</h3><p>With known hands, exact. Every possible runout is counted, so there is no sampling error: enter the same hands twice and you get the same numbers. Ranges are counted exactly too when the combinations are few enough; otherwise the result is a Monte Carlo estimate, and the line under the table says so and shows how many random deals were used.</p></div>
+      <div><h3>What are dead cards?</h3><p>Cards you know are out of the deck — say, a card a folded player showed. They can't appear on the board, which can shift the numbers. Leave the row empty if there are none.</p></div>
+      <div><h3>Can I calculate against a random hand or a range?</h3><p>Yes, in Texas Hold'em and Short Deck. Press Range on a player's seat and type a range such as QQ+, AKs, or random for any two cards. The line under the box shows how many two-card combinations the range holds. In Short Deck, random means any two of the 36 cards.</p></div>
+      <div><h3>Which games does it support?</h3><p>Texas Hold'em, Short Deck (6+ Hold'em, with a flush above a full house and a straight above three of a kind) and Omaha high (the odds are the same in pot-limit and no-limit). Pick one at the top; the address keeps your choice, so you can bookmark or share it. Omaha Hi-Lo and ranges in Omaha are not supported.</p></div>
+      <div><h3>Is anything I enter sent to a server?</h3><p>No. The calculation runs in your browser, on your own device, and the cards you pick never leave it. There's nothing to sign up for.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="holdem-core">
+  <div class="wrap">
+    <p class="kicker">Open source · MIT</p>
+    <h2>Powered by <span class="nobr">holdem-core</span></h2>
+    <div class="engine">
+      <div>
+        <p class="lead">The numbers on this page come from <a href="https://github.com/HoldemForge/holdem-core" rel="noopener"><b>holdem-core</b></a>, our open-source poker library for TypeScript and JavaScript, covering Texas Hold'em, Short Deck and Omaha. It evaluates about 20 million seven-card hands per second on one core, is verified against all 133,784,560 seven-card hands, and has no runtime dependencies. Use the same function in your own project.</p>
+        <div class="ways"><a class="btn line" href="https://github.com/HoldemForge/holdem-core" rel="noopener">holdem-core on GitHub</a> <a class="btn line" href="https://www.npmjs.com/package/holdem-core" rel="noopener">holdem-core on npm</a></div>
+      </div>
+<pre class="code" aria-label="Code example"><code><span class="c">// npm install holdem-core</span>
+import { calculateEquity,
+  calculateRangeEquity, parseCards }
+  from 'holdem-core';
+
+calculateEquity([
+  parseCards('As Ah'),
+  parseCards('Kd Kc'),
+]).players[0].equity;
+<span class="c">// → 0.8126 (exact)</span>
+
+calculateRangeEquity(
+  ['QQ+, AKs', 'JJ-99, AQs'],
+  { board: parseCards('Kh 7d 2c') },
+).players[0].equity;
+<span class="c">// → 0.9284 (exact)</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="platform" class="more">
+  <div class="wrap">
+    <h2>Made by HoldemForge</h2>
+    <p>We're a small, independent studio that builds poker software. Our main product is HoldemForge, a self-hosted Texas Hold'em club platform with full source code: multiplayer tables, private clubs and admin panels, deployed on your own server with one script.</p>
+    <a class="btn gold" href="/">See the platform</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="/calc/img/mark-gold.svg" alt="" width="40" height="28">
+    <p>HoldemForge is an independent studio that builds poker software. © 2026 HoldemForge</p>
+    <div class="links">
+      <a href="https://github.com/HoldemForge" rel="noopener">GitHub</a>
+      <a href="/poker-odds-calculator/" aria-current="page">Odds calculator</a>
+      <a href="/zh/poker-odds-calculator/" hreflang="zh-Hans" lang="zh-CN">中文</a>
+    </div>
+  </div>
+</footer>
+
+<dialog class="picker" id="picker" aria-labelledby="picker-title" aria-describedby="picker-sub">
+  <div class="picker-in">
+    <div class="picker-head">
+      <div class="picker-titles"><h2 id="picker-title">Choose a card</h2><p id="picker-sub"></p></div>
+      <div class="picker-mini" id="picker-mini" aria-hidden="true"></div>
+      <button type="button" class="picker-x" id="picker-x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+    <div class="deck" id="picker-deck" role="group" aria-label="Deck"></div>
+    <p class="picker-note" id="picker-note" role="status"></p>
+    <div class="picker-foot">
+      <p class="picker-hint">Keyboard: arrow keys and Enter, or type a card: A then S for the ace of spades.</p>
+      <button type="button" class="btn line" id="picker-remove">Remove card</button>
+      <button type="button" class="btn gold" id="picker-done">Done</button>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="/calc/calc.js"></script>
+</body>
+</html>
