@@ -6,6 +6,8 @@
 
 [English](README.md)
 
+<img src="docs/screenshot-short-deck-zh.png" alt="手机上的短牌胜率：AA 对 KK" width="320">
+
 ## 功能
 
 - **三种玩法**：德州扑克；短牌（36 张牌，同花大于葫芦，A-6-7-8-9 是最小的顺子）；奥马哈（每人 4 张手牌，必须正好用其中 2 张，加上公共牌里的 3 张）。

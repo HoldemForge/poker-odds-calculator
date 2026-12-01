@@ -6,6 +6,8 @@
 
 [中文说明](README.zh-CN.md)
 
+![Omaha odds: a set against a wrap on the flop](docs/screenshot-omaha-en.png)
+
 ## Features
 
 - **Three games.** Texas Hold'em; Short Deck (36 cards, a flush beats a full house, A-6-7-8-9 is the lowest straight); Omaha (four hole cards, a hand uses exactly two of them with three from the board).
