@@ -20,7 +20,8 @@ const T = {
     seats: (n) => `Your seat at ${n} players`,
     seat: 'Seat', behind: 'Players behind', better: 'Someone behind is better', last: '— (acts last)',
     note: (h, n) => `“Better” = a hand with higher equity than ${h} at ${n} players. Players behind hold random hands; whether they would call is not modelled.`,
-    legend: (n, lo, hi, f) => `${n} players: lowest ${lo}%, highest ${hi}%, fair share ${f}%`,
+    front: 'Players in front have already acted: if they all folded, their cards no longer matter; if one of them raised, their hand cannot be treated as random and this table does not apply.',
+    legend: (n, lo, hi, f) => `${n} players: lowest ${lo}%, highest ${hi}%. Red is above the fair share of ${f}%, blue below.`,
     weak: 'Weak', strong: 'Strong',
     cols: ['Rank', 'Hand', 'Equity', 'Win', 'Split', 'Top %'],
     cell: (h, e, r) => `${h}: ${e}% equity, #${r}`,
@@ -38,7 +39,8 @@ const T = {
     seats: (n) => `${n} 人桌，你坐在哪个位置`,
     seat: '位置', behind: '后面还有', better: '至少一人比你强', last: '—（最后行动）',
     note: (h, n) => `「比你强」＝在 ${n} 人桌胜率排名比 ${h} 高的起手牌。后面的人拿随机牌，不考虑他们会不会跟注。`,
-    legend: (n, lo, hi, f) => `${n} 人桌：最低 ${lo}%，最高 ${hi}%，平均份额 ${f}%`,
+    front: '前面的人已经行动过：都弃牌就不用管；有人加注，他的牌不能当随机牌看，这张表不适用。',
+    legend: (n, lo, hi, f) => `${n} 人桌：最低 ${lo}%，最高 ${hi}%。红色高于平均份额 ${f}%，蓝色低于。`,
     weak: '弱', strong: '强',
     cols: ['排名', '手牌', '胜率', '赢', '平分', '前百分之几'],
     cell: (h, e, r) => `${h}：胜率 ${e}%，第 ${r}`,
@@ -56,7 +58,8 @@ const T = {
     seats: (n) => `${n} 人桌，你坐在哪個位置`,
     seat: '位置', behind: '後面還有', better: '至少一人比你強', last: '—（最後行動）',
     note: (h, n) => `「比你強」＝在 ${n} 人桌勝率排名比 ${h} 高的起手牌。後面的人拿隨機牌，不考慮他們會不會跟注。`,
-    legend: (n, lo, hi, f) => `${n} 人桌：最低 ${lo}%，最高 ${hi}%，平均份額 ${f}%`,
+    front: '前面的人已經行動過：都棄牌就不用管；有人加注，他的牌不能當隨機牌看，這張表不適用。',
+    legend: (n, lo, hi, f) => `${n} 人桌：最低 ${lo}%，最高 ${hi}%。紅色高於平均份額 ${f}%，藍色低於。`,
     weak: '弱', strong: '強',
     cols: ['排名', '手牌', '勝率', '贏', '平分', '前百分之幾'],
     cell: (h, e, r) => `${h}：勝率 ${e}%，第 ${r}`,
@@ -76,7 +79,7 @@ const SEAT_NAME = {
   zh: { UTG: '枪口位', 'UTG+1': '枪口 +1', 'UTG+2': '枪口 +2', LJ: '低劫位', HJ: '劫持位', CO: '关煞位', BTN: '按钮位', SB: '小盲位', BB: '大盲位' },
   hant: { UTG: '槍口位', 'UTG+1': '槍口 +1', 'UTG+2': '槍口 +2', LJ: '低劫位', HJ: '劫持位', CO: '關煞位', BTN: '按鈕位', SB: '小盲位', BB: '大盲位' },
 }[HANT ? 'hant' : ZH ? 'zh' : 'en'];
-const HEADS_UP_BTN = { en: 'Button / Small Blind', zh: '按钮位（兼小盲）', hant: '按鈕位（兼小盲）' }[HANT ? 'hant' : ZH ? 'zh' : 'en'];
+const HEADS_UP_BTN = { en: 'Button and Small Blind', zh: '按钮兼小盲', hant: '按鈕兼小盲' }[HANT ? 'hant' : ZH ? 'zh' : 'en'];
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -116,12 +119,15 @@ function derive() {
   return { g, c, rank, top, lo, hi, idx };
 }
 
-// One gold hue from dark felt to bright: magnitude only, weakest to strongest at this table size.
-const DARK = [22, 44, 32], GOLD = [246, 213, 142];
-function shade(v, lo, hi) {
-  const x = Math.pow((v - lo) / (hi - lo || 1), 0.8);
-  const m = (a, b) => Math.round(a + (b - a) * x);
-  return { bg: `rgb(${m(DARK[0], GOLD[0])},${m(DARK[1], GOLD[1])},${m(DARK[2], GOLD[2])})`, light: x > 0.45 };
+// Diverging around the fair share 1/N: red above it (stronger the redder), blue below, grey at the fair share.
+// Red and blue stay apart for red-green colour blindness; each side is scaled to its own extreme at this table size.
+const MID = [74, 72, 70], RED = [214, 58, 50], BLUE = [42, 94, 170];
+function shade(v, lo, hi, fair) {
+  const up = v >= fair;
+  const x = up ? Math.pow((v - fair) / (hi - fair || 1), 0.7) : Math.pow((fair - v) / (fair - lo || 1), 0.85);
+  const to = up ? RED : BLUE;
+  const m = (k) => Math.round(MID[k] + (to[k] - MID[k]) * Math.min(1, x));
+  return { bg: `rgb(${m(0)},${m(1)},${m(2)})` };
 }
 
 function syncControls() {
@@ -154,9 +160,7 @@ function renderGrid(d) {
       b.type = 'button';
       b.setAttribute('role', 'gridcell');
       b.dataset.i = i;
-      const s = shade(c.eq[i], lo, hi);
-      b.style.background = s.bg;
-      if (s.light) b.classList.add('light');
+      b.style.background = shade(c.eq[i], lo, hi, 1e4 / state.n).bg;
       b.append(el('b', null, h), el('small', null, pct(c.eq[i], 1)));
       b.setAttribute('aria-label', T.cell(h, pct(c.eq[i]), rank[i]));
       const on = h === state.hand;
@@ -213,7 +217,8 @@ function renderTable(d) {
 
 function renderLegend(d) {
   const ramp = el('span', 'ramp');
-  ramp.style.background = `linear-gradient(90deg,${shade(d.lo, d.lo, d.hi).bg},${shade((d.lo + d.hi) / 2, d.lo, d.hi).bg},${shade(d.hi, d.lo, d.hi).bg})`;
+  const fair = 1e4 / state.n, at = (((fair - d.lo) / (d.hi - d.lo)) * 100).toFixed(1);
+  ramp.style.background = `linear-gradient(90deg,${shade(d.lo, d.lo, d.hi, fair).bg},${shade(fair, d.lo, d.hi, fair).bg} ${at}%,${shade(d.hi, d.lo, d.hi, fair).bg})`;
   legend.replaceChildren(el('span', null, T.weak), ramp, el('span', null, T.strong),
     el('span', 'ch-range', T.legend(state.n, pct(d.lo, 1), pct(d.hi, 1), (100 / state.n).toFixed(1))));
 }
@@ -294,7 +299,7 @@ function renderPanel(d) {
     body.append(tr);
   });
   tab.append(body);
-  panel.replaceChildren(head, big, small, el('h3', null, T.curve), curve(g, i), el('h3', null, T.seats(state.n)), tab, el('p', 'ch-small', T.note(h, state.n)));
+  panel.replaceChildren(head, big, small, el('h3', null, T.curve), curve(g, i), el('h3', null, T.seats(state.n)), tab, el('p', 'ch-small', T.note(h, state.n)), el('p', 'ch-small ch-front', T.front));
 }
 
 function render() {
