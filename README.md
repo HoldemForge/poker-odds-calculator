@@ -13,7 +13,7 @@
 - **Three games.** Texas Hold'em; Short Deck (36 cards, a flush beats a full house, A-6-7-8-9 is the lowest straight); Omaha (four hole cards, a hand uses exactly two of them with three from the board).
 - **2 to 9 players**, with an optional flop, turn or river and dead cards.
 - **Exact results.** With known hands every possible runout is counted: two players before the flop is 1,712,304 runouts in Hold'em, 201,376 in Short Deck and 1,086,008 in Omaha. A Monte Carlo estimate is used only above two million runouts, and the page says when.
-- **Hand ranges** in Hold'em and Short Deck: `QQ+`, `AKs`, `ATs+`, `99-66`, `T9s-65s`, exact hands such as `AsKs`, and `random`.
+- **Hand ranges** in Hold'em and Short Deck: pick them on a 13 × 13 hand grid (9 × 9 in Short Deck) by clicking or dragging across cells, or take the top X% of starting hands by strength in one move; or type `QQ+`, `AKs`, `ATs+`, `99-66`, `T9s-65s`, exact hands such as `AsKs`, and `random`. The grid and the text stay in step.
 - **Private.** The calculation runs on your own device; the cards you pick never leave it. No sign-up.
 - **Installable and offline.** A web app manifest and a service worker: add it to your home screen or desktop, and it opens full screen and keeps working without a connection.
 - **Shareable.** The address keeps the game: `?game=short-deck` or `?game=omaha`.
