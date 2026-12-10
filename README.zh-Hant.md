@@ -54,8 +54,8 @@ npm run dev        # 建置到 dist/，並在 http://localhost:8080/ 開啟
 | `src/poker-starting-hand-chart/index.html`、`src/zh/…`、`src/zh-hant/…` | 起手牌勝率表的英文、簡體、繁體頁 |
 | `src/calc/chart.js`、`src/calc/chart.css` | 勝率表本體：熱力圖、排名表、手牌詳情、位置 |
 | `src/calc/chart-data.js` | 勝率表的資料，由 `node scripts/chart-data.mjs [poker-starting-hand-equity 的路径]` 生成 |
-| `src/sw.js` | Service Worker 模板；構建時在每個頁面旁寫一份，帶離線要快取的檔案清單和版本號 |
-| `scripts/build.mjs`、`scripts/serve.mjs` | 構建腳本，以及與線上相同安全策略（CSP）的本地伺服器 |
+| `src/sw.js` | Service Worker 模板；建置時在每個頁面旁寫一份，帶離線要快取的檔案清單和版本號 |
+| `scripts/build.mjs`、`scripts/serve.mjs` | 建置腳本，以及與線上相同安全策略（CSP）的本地伺服器 |
 
 頁面和腳本原樣複製，再加上 `node_modules` 裡 holdem-core 的 ES 模組。線上的安全策略不允許內聯腳本和內聯樣式，本地伺服器也一樣，開發時就能發現會被攔下的寫法。
 
