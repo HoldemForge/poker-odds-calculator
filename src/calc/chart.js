@@ -1,6 +1,7 @@
 // Starting hand chart: heat map or ranking table of every starting hand at 2-9 players, and for the selected
 // hand its equity curve and the chance that someone behind holds a better hand from each seat.
-// All numbers are precomputed (scripts/starting-hands.mjs → scripts/chart-data.mjs); nothing is simulated here.
+// All numbers are precomputed in github.com/HoldemForge/poker-starting-hand-equity (scripts/chart-data.mjs copies them
+// into chart-data.js); nothing is simulated here.
 // The page's language (en, zh-CN, zh-Hant) picks the strings below; the address keeps game, players and hand.
 import { CHART } from './chart-data.js';
 

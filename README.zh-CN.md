@@ -25,6 +25,12 @@
 
 计算来自我们开源的扑克工具库 [holdem-core](https://github.com/HoldemForge/holdem-core)：手牌已知用 `calculateEquity`，有范围用 `calculateRangeEquity`，在 Web Worker 里运行，页面不会卡住。holdem-core 已对全部 133,784,560 种七张牌组合、全部短牌牌型做过穷举验证，奥马哈也和一份按「2 + 3」规则写的朴素实现做过对拍。
 
+## 起手牌胜率表
+
+同一个网站上还有免费的 **[德州扑克起手牌胜率表](https://holdemforge.com/zh/poker-starting-hand-chart/)**：德州扑克和短牌每一手起手牌在 2 到 9 人桌的翻牌前全押胜率，热力图和可排序的排名表，还能按位置看后面有人比你强的概率。有英文、简体、繁体三版。
+
+表里的数来自我们的开源数据集 **[poker-starting-hand-equity](https://github.com/HoldemForge/poker-starting-hand-equity)**：误差不超过 ±0.05 个百分点的 CSV 表格、生成数据的脚本（重跑得到的文件逐字节相同），还有一个查表用的 npm 包。
+
 ## 本地开发
 
 需要 Node.js 20 或更高版本。
@@ -44,6 +50,9 @@ npm run dev        # 构建到 dist/，并在 http://localhost:8080/ 打开
 | `src/calc/worker.js` | 运行 holdem-core 的 Web Worker |
 | `src/calc/calc.css`、`src/calc/base.css` | 样式（`base.css` 是 HoldemForge 的通用外观） |
 | `src/calc/manifest-*.webmanifest` | Web App 清单，每种语言一份 |
+| `src/poker-starting-hand-chart/index.html`、`src/zh/…`、`src/zh-hant/…` | 起手牌胜率表的英文、简体、繁体页 |
+| `src/calc/chart.js`、`src/calc/chart.css` | 胜率表本体：热力图、排名表、手牌详情、位置 |
+| `src/calc/chart-data.js` | 胜率表的数据，由 `node scripts/chart-data.mjs [poker-starting-hand-equity 的路径]` 生成 |
 | `src/sw.js` | Service Worker 模板；构建时在每个页面旁写一份，带离线要缓存的文件清单和版本号 |
 | `scripts/build.mjs`、`scripts/serve.mjs` | 构建脚本，以及与线上相同安全策略（CSP）的本地服务器 |
 

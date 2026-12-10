@@ -36,7 +36,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://holdemforge.com/#org","name":"HoldemForge","url":"https://holdemforge.com/","logo":"https://holdemforge.com/assets/img/icon-512.png"},
- {"@type":"Dataset","@id":"https://holdemforge.com/zh-hant/poker-starting-hand-chart/#data","name":"德州撲克起手牌勝率表：每手起手牌在 2～9 人桌的翻牌前全押勝率","description":"德州撲克 169 種、短牌 81 種起手牌，翻牌前全押對 1 到 8 手隨機牌的勝率（贏的局數加平分份額），蒙特卡洛模擬，每格 95% 信賴水準下誤差不超過 ±0.05 個百分點；另有每手牌後面還沒行動的人裡至少一人拿著勝率更高的起手牌的機率。","url":"https://holdemforge.com/zh-hant/poker-starting-hand-chart/","inLanguage":"zh-Hant","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"creator":{"@id":"https://holdemforge.com/#org"},"keywords":["德州撲克","起手牌","勝率表","短牌"],"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://github.com/HoldemForge/poker-odds-calculator/blob/main/data/starting-hands/equity-holdem.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://github.com/HoldemForge/poker-odds-calculator/blob/main/data/starting-hands/equity-short-deck.csv"}]}
+ {"@type":"Dataset","@id":"https://holdemforge.com/zh-hant/poker-starting-hand-chart/#data","name":"德州撲克起手牌勝率表：每手起手牌在 2～9 人桌的翻牌前全押勝率","description":"德州撲克 169 種、短牌 81 種起手牌，翻牌前全押對 1 到 8 手隨機牌的勝率（贏的局數加平分份額），蒙特卡洛模擬，每格 95% 信賴水準下誤差不超過 ±0.05 個百分點；另有每手牌後面還沒行動的人裡至少一人拿著勝率更高的起手牌的機率。","url":"https://holdemforge.com/zh-hant/poker-starting-hand-chart/","inLanguage":"zh-Hant","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"sameAs":"https://github.com/HoldemForge/poker-starting-hand-equity","creator":{"@id":"https://holdemforge.com/#org"},"keywords":["德州撲克","起手牌","勝率表","短牌"],"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://github.com/HoldemForge/poker-starting-hand-equity/blob/main/data/holdem-equity.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://github.com/HoldemForge/poker-starting-hand-equity/blob/main/data/short-deck-equity.csv"}]}
 ]}
 </script>
 </head>
@@ -128,7 +128,7 @@
       <div><h3>為什麼沒有「每個位置該玩哪些牌」？</h3><p>那要看別人怎麼打、籌碼多深、下注多大，得用解算器算一整套策略。只憑勝率說某個位置該玩哪些牌，等於編。這張表只放能算準的數。</p></div>
       <div><h3>為什麼和網上別的表差一點？</h3><p>很多表只模擬了幾萬到十幾萬局，誤差有 0.1～0.5 個百分點；也有的只算「贏」，沒算平分。我們每格幾十萬到幾百萬局，誤差 ±0.05，平分按份額算進去。</p></div>
       <div><h3>短牌有什麼不同？</h3><p>去掉 2 到 5，只剩 36 張牌；同花大於葫蘆，順子大於三條，A-6-7-8-9 也算順子。牌少了，順子好成，排名和德州差別不小：九人桌 JTs 排第 3，在 QQ 前面。</p></div>
-      <div><h3>資料能拿去用嗎？</h3><p>能。全部數字以 CSV 表格放在 <a href="https://github.com/HoldemForge/poker-odds-calculator/tree/main/data/starting-hands" rel="noopener">GitHub</a> 上，和生成它們的腳本一起，MIT 許可。</p></div>
+      <div><h3>資料能拿去用嗎？</h3><p>能。全部數字是 GitHub 上的開源資料集 <a href="https://github.com/HoldemForge/poker-starting-hand-equity" rel="noopener">poker-starting-hand-equity</a>：CSV 表格、生成它們的腳本，還有一個查表用的 npm 套件，MIT 許可。</p></div>
     </div>
   </div>
 </section>

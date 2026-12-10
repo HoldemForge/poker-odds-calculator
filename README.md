@@ -25,6 +25,12 @@
 
 The maths is [holdem-core](https://github.com/HoldemForge/holdem-core), our open-source poker library: `calculateEquity` for known hands and `calculateRangeEquity` for ranges, run in a Web Worker so the page never freezes. holdem-core is verified against all 133,784,560 seven-card hands, every Short Deck hand, and a naive two-plus-three reference for Omaha.
 
+## Starting hand chart
+
+The same site has a free **[Poker Starting Hand Chart](https://holdemforge.com/poker-starting-hand-chart/)**: the preflop all-in equity of every Texas Hold'em and Short Deck starting hand at 2 to 9 players, as a heat map and a sortable ranking, with the chance that someone behind you holds a better hand from each seat. English, Simplified and Traditional Chinese.
+
+Its numbers come from **[poker-starting-hand-equity](https://github.com/HoldemForge/poker-starting-hand-equity)**, our open dataset: CSV files accurate to ±0.05 percentage points, the script that computes them (a rerun gives the same files byte for byte), and an npm package that looks them up.
+
 ## Develop
 
 Requires Node.js 20 or later.
@@ -44,6 +50,9 @@ npm run dev        # build into dist/ and serve it on http://localhost:8080/
 | `src/calc/worker.js` | Web Worker that runs holdem-core |
 | `src/calc/calc.css`, `src/calc/base.css` | Styles (`base.css` is the shared HoldemForge look) |
 | `src/calc/manifest-*.webmanifest` | Web app manifests, one per language |
+| `src/poker-starting-hand-chart/index.html`, `src/zh/…`, `src/zh-hant/…` | Starting hand chart in English, Simplified and Traditional Chinese |
+| `src/calc/chart.js`, `src/calc/chart.css` | The chart: heat map, ranking, hand panel, seats |
+| `src/calc/chart-data.js` | The chart's numbers, written by `node scripts/chart-data.mjs [path to poker-starting-hand-equity]` |
 | `src/sw.js` | Service worker template; the build writes one next to each page with the list of files to keep offline and a version hash |
 | `scripts/build.mjs`, `scripts/serve.mjs` | Build, and a local server with the same Content-Security-Policy as the live site |
 
