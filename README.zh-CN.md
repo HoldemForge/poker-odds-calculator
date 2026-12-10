@@ -4,7 +4,7 @@
 
 **在线使用：https://holdemforge.com/zh/poker-odds-calculator/**
 
-[English](README.md)
+[English](README.md) · [繁體中文](README.zh-Hant.md)
 
 <img src="docs/screenshot-short-deck-zh.png" alt="手机上的短牌胜率：AA 对 KK" width="320">
 

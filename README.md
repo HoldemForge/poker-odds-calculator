@@ -4,7 +4,7 @@
 
 **Try it: https://holdemforge.com/poker-odds-calculator/**
 
-[中文说明](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md)
 
 ![Omaha odds: a set against a wrap on the flop](docs/screenshot-omaha-en.png)
 
