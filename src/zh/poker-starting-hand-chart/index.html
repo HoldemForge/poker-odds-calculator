@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>德州扑克起手牌胜率表：2～9 人桌，169 手全有（含短牌）| HoldemForge</title>
+<meta name="description" content="德州扑克和短牌每一手起手牌在 2 到 9 人桌的翻牌前全押胜率，误差不超过 ±0.05 个百分点；还能看坐在每个位置时，后面有人拿着更好的牌的概率。热力图、可排序的排名表，免费查看。">
+<link rel="canonical" href="https://holdemforge.com/zh/poker-starting-hand-chart/">
+<link rel="alternate" hreflang="en" href="https://holdemforge.com/poker-starting-hand-chart/">
+<link rel="alternate" hreflang="zh-Hans" href="https://holdemforge.com/zh/poker-starting-hand-chart/">
+<link rel="alternate" hreflang="zh-Hant" href="https://holdemforge.com/zh-hant/poker-starting-hand-chart/">
+<link rel="alternate" hreflang="x-default" href="https://holdemforge.com/poker-starting-hand-chart/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#17100A">
+<link rel="icon" href="/calc/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="/calc/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/calc/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HoldemForge">
+<meta property="og:url" content="https://holdemforge.com/zh/poker-starting-hand-chart/">
+<meta property="og:title" content="德州扑克起手牌胜率表：2～9 人桌">
+<meta property="og:description" content="每一手起手牌在 2 到 9 人桌的翻牌前全押胜率，德州和短牌都有；还能看每个位置后面有人比你强的概率。">
+<meta property="og:image" content="https://holdemforge.com/calc/img/og-zh-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="德州扑克起手牌胜率表：2～9 人桌">
+<meta name="twitter:description" content="每一手起手牌在 2 到 9 人桌的翻牌前全押胜率，德州和短牌都有；还能看每个位置后面有人比你强的概率。">
+<meta name="twitter:image" content="https://holdemforge.com/calc/img/og-zh-v2.jpg">
+<link rel="preload" href="/calc/fonts/cinzel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/calc/base.css">
+<link rel="stylesheet" href="/calc/calc.css">
+<link rel="stylesheet" href="/calc/chart.css">
+<link rel="modulepreload" href="/calc/chart-data.js">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://holdemforge.com/#org","name":"HoldemForge","url":"https://holdemforge.com/","logo":"https://holdemforge.com/assets/img/icon-512.png"},
+ {"@type":"Dataset","@id":"https://holdemforge.com/zh/poker-starting-hand-chart/#data","name":"德州扑克起手牌胜率表：每手起手牌在 2～9 人桌的翻牌前全押胜率","description":"德州扑克 169 种、短牌 81 种起手牌，翻牌前全押对 1 到 8 手随机牌的胜率（赢的局数加平分份额），蒙特卡洛模拟，每格 95% 置信误差不超过 ±0.05 个百分点；另有每手牌后面还没行动的人里至少一人拿着胜率更高的起手牌的概率。","url":"https://holdemforge.com/zh/poker-starting-hand-chart/","inLanguage":"zh-CN","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"creator":{"@id":"https://holdemforge.com/#org"},"keywords":["德州扑克","起手牌","胜率表","短牌"],"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://github.com/HoldemForge/poker-odds-calculator/blob/main/data/starting-hands/equity-holdem.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://github.com/HoldemForge/poker-odds-calculator/blob/main/data/starting-hands/equity-short-deck.csv"}]}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/zh/" aria-label="HoldemForge 首页"><img src="/calc/img/logo-dark-bg.svg" alt="HoldemForge" width="1492" height="238"></a>
+    <nav aria-label="主导航">
+      <a class="hide-sm" href="/zh/#app">界面</a>
+      <a class="hide-sm" href="/zh/#features">功能</a>
+      <a class="hide-sm" href="/zh/#deployment">部署</a>
+      <a class="hide-sm" href="/zh/poker-odds-calculator/">胜率计算器</a>
+      <a class="hide-sm" href="/zh/poker-starting-hand-chart/" aria-current="page">起手牌胜率表</a>
+      <details class="lang-menu"><summary title="语言"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></svg><span>简体中文</span></summary><div class="lang-list"><a class="on" aria-current="true" href="/zh/poker-starting-hand-chart/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/poker-starting-hand-chart/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/poker-starting-hand-chart/" hreflang="en" lang="en">English</a></div></details><script src="/calc/lang-menu.js" defer></script>
+      <a class="btn gold" href="/zh/#contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="calc-top">
+  <div class="wrap">
+    <h1>德州扑克起手牌胜率表</h1>
+    <p class="sub">169 手起手牌在 2 到 9 人桌的胜率，翻牌前全押、对手拿随机牌。短牌一样能看。点任意一手牌，看它随人数怎么变、坐在每个位置时后面有人比你强的概率。</p>
+
+    <div class="ch-controls">
+      <div class="ch-ctl"><span class="lab" aria-hidden="true">玩法</span>
+        <fieldset class="games"><legend>玩法</legend>
+          <label><input type="radio" name="ch-game" value="holdem" checked><span>德州扑克</span></label>
+          <label><input type="radio" name="ch-game" value="short-deck"><span>短牌</span></label>
+        </fieldset></div>
+      <div class="ch-ctl"><span class="lab" aria-hidden="true">人数</span>
+        <fieldset class="games ch-players"><legend>牌桌人数</legend>
+          <label><input type="radio" name="ch-players" value="2"><span>2</span></label>
+          <label><input type="radio" name="ch-players" value="3"><span>3</span></label>
+          <label><input type="radio" name="ch-players" value="4"><span>4</span></label>
+          <label><input type="radio" name="ch-players" value="5"><span>5</span></label>
+          <label><input type="radio" name="ch-players" value="6"><span>6</span></label>
+          <label><input type="radio" name="ch-players" value="7"><span>7</span></label>
+          <label><input type="radio" name="ch-players" value="8"><span>8</span></label>
+          <label><input type="radio" name="ch-players" value="9" checked><span>9</span></label>
+        </fieldset></div>
+      <div class="ch-ctl"><span class="lab" aria-hidden="true">显示</span>
+        <fieldset class="games"><legend>显示方式</legend>
+          <label><input type="radio" name="ch-view" value="map" checked><span>热力图</span></label>
+          <label><input type="radio" name="ch-view" value="table"><span>排名表</span></label>
+        </fieldset></div>
+    </div>
+
+    <div class="ch-main">
+      <div>
+        <noscript><p class="calc-noscript">胜率表需要 JavaScript，请先在浏览器中启用。</p></noscript>
+        <div class="ch-grid" id="ch-grid" role="grid" aria-label="起手牌"></div>
+        <div id="ch-table" hidden></div>
+        <div class="ch-legend" id="ch-legend"></div>
+        <p class="ch-note">右上半是同花，左下半是不同花，对角线是对子。格子里的数字是胜率（%）。</p>
+      </div>
+      <aside class="ch-panel" id="ch-panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>怎么算的</h2>
+    <div class="how">
+      <div class="how-text">
+        <p><b>胜率是什么。</b>这手牌翻牌前全押，和 N−1 个拿随机两张牌的对手一路发到河牌；赢下的局数，加上平分时分到的那一份，除以总局数。没有弃牌、没有加注，比的是牌本身，不是打法。</p>
+        <p><b>怎么算的。</b>用 <a href="https://github.com/HoldemForge/holdem-core" rel="noopener">holdem-core</a> 做蒙特卡洛模拟。每个格子先试算 20 万局，再按需要加到 78 万～384 万局，保证误差不超过 ±0.05 个百分点（95% 置信）。随机数用固定种子，拿开源的生成脚本重跑，得到的数一模一样。</p>
+        <p><b>后面有人比你强。</b>同样人数的桌上，胜率排名比你高的起手牌算「比你强」。表里给的是：你后面还没行动的人里，至少一个拿着这种牌的概率，每格模拟 400 万局。他们的牌是随机发的，不考虑他们会不会跟。</p>
+        <p>位置只决定你后面还剩几个人，不改变这手牌的胜率。</p>
+      </div>
+      <dl class="terms">
+        <div><dt>胜率</dt><dd>赢下的局数加上平分的份额。N 人桌上所有起手牌的平均胜率是 1/N，也就是平均份额。</dd></div>
+        <div><dt>前百分之几</dt><dd>全部 1326 种两张牌组合（短牌 630 种）里，排在这手牌及以上的占多少。</dd></div>
+        <div><dt>位置</dt><dd>按翻牌前行动顺序：UTG 枪口位、UTG+1、UTG+2、LJ 低劫位、HJ 劫持位、CO 关煞位、BTN 按钮位、SB 小盲位、BB 大盲位。人少时从最前面的位置减起。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>常见问题</h2>
+    <div class="faq">
+      <div><h3>为什么人一多，同花连张的排名往上走？</h3><p>人多时，最后赢下底池通常要更大的牌，能凑成同花、顺子的牌就值钱了；不同花的「A 带小牌」反过来往下掉。87s 单挑排第 100，九人桌排第 49；A2o 单挑排第 60，九人桌掉到第 108。</p></div>
+      <div><h3>为什么没有「每个位置该玩哪些牌」？</h3><p>那要看别人怎么打、筹码多深、下注多大，得用解算器算一整套策略。只凭胜率说某个位置该玩哪些牌，等于编。这张表只放能算准的数。</p></div>
+      <div><h3>为什么和网上别的表差一点？</h3><p>很多表只模拟了几万到十几万局，误差有 0.1～0.5 个百分点；也有的只算「赢」，没算平分。我们每格几十万到几百万局，误差 ±0.05，平分按份额算进去。</p></div>
+      <div><h3>短牌有什么不同？</h3><p>去掉 2 到 5，只剩 36 张牌；同花大于葫芦，顺子大于三条，A-6-7-8-9 也算顺子。牌少了，顺子好成，排名和德州差别不小：九人桌 JTs 排第 3，在 QQ 前面。</p></div>
+      <div><h3>数据能拿去用吗？</h3><p>能。全部数字以 CSV 表格放在 <a href="https://github.com/HoldemForge/poker-odds-calculator/tree/main/data/starting-hands" rel="noopener">GitHub</a> 上，和生成它们的脚本一起，MIT 许可。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="holdem-core">
+  <div class="wrap">
+    <p class="kicker">开源 · MIT 许可</p>
+    <h2>由 <span class="nobr">holdem-core</span> 计算</h2>
+    <div class="engine">
+      <div>
+        <p class="lead"><a href="https://github.com/HoldemForge/holdem-core" rel="noopener"><b>holdem-core</b></a> 是我们自研并开源的扑克算法库。单核每秒判断 2000 多万手七张牌，比常见的 JavaScript 开源库更快；1.3 亿种七张牌组合全部穷举验证，胜率结果与独立实现逐手一致。整个库 41 KB，直接在浏览器里运行。</p>
+        <div class="ways"><a class="btn line" href="https://github.com/HoldemForge/holdem-core" rel="noopener">在 GitHub 查看 holdem-core</a> <a class="btn line" href="/zh/poker-odds-calculator/">试试胜率计算器</a></div>
+      </div>
+<pre class="code" aria-label="代码示例" lang="en"><code><span class="c">// npm install holdem-core</span>
+import { calculateRangeEquity }
+  from 'holdem-core';
+
+<span class="c">// AKs against eight random hands</span>
+calculateRangeEquity(
+  ['AKs', ...Array(8).fill('random')],
+  { iterations: 1_000_000 },
+).players[0].equity;
+<span class="c">// → about 0.2265</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="platform" class="more">
+  <div class="wrap">
+    <p class="kicker">这张表的出品方</p>
+    <h2>想开自己的扑克俱乐部？</h2>
+    <p>HoldemForge 是一套可以自己部署的扑克俱乐部平台，完整源码：德州扑克、短牌、奥马哈多人牌桌，私人俱乐部和管理后台，一个脚本装到你自己的服务器上，用你自己的品牌。</p>
+    <div class="ways"><a class="btn gold" href="/zh/">了解 HoldemForge 平台</a> <a class="btn line" href="/zh/poker-club-app/">自建俱乐部怎么做</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="/calc/img/mark-gold.svg" alt="" width="40" height="28">
+    <p>HoldemForge 是一家独立的扑克软件工作室。© 2026 HoldemForge</p>
+    <div class="links">
+      <a href="https://github.com/HoldemForge" rel="noopener">GitHub</a>
+      <a href="/zh/poker-odds-calculator/">胜率计算器</a>
+      <a href="/zh/poker-starting-hand-chart/" aria-current="page">起手牌胜率表</a>
+      <a href="/zh-hant/poker-starting-hand-chart/" hreflang="zh-Hant" lang="zh-Hant">繁體</a>
+      <a href="/poker-starting-hand-chart/" hreflang="en" lang="en">English</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/calc/chart.js"></script>
+</body>
+</html>

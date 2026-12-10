@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>德州撲克起手牌勝率表：2～9 人桌，169 手全有（含短牌）| HoldemForge</title>
+<meta name="description" content="德州撲克和短牌每一手起手牌在 2 到 9 人桌的翻牌前全押勝率，誤差不超過 ±0.05 個百分點；還能看坐在每個位置時，後面有人拿著更好的牌的機率。熱力圖、可排序的排名表，免費檢視。">
+<link rel="canonical" href="https://holdemforge.com/zh-hant/poker-starting-hand-chart/">
+<link rel="alternate" hreflang="en" href="https://holdemforge.com/poker-starting-hand-chart/">
+<link rel="alternate" hreflang="zh-Hans" href="https://holdemforge.com/zh/poker-starting-hand-chart/">
+<link rel="alternate" hreflang="zh-Hant" href="https://holdemforge.com/zh-hant/poker-starting-hand-chart/">
+<link rel="alternate" hreflang="x-default" href="https://holdemforge.com/poker-starting-hand-chart/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#17100A">
+<link rel="icon" href="/calc/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="/calc/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/calc/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HoldemForge">
+<meta property="og:url" content="https://holdemforge.com/zh-hant/poker-starting-hand-chart/">
+<meta property="og:title" content="德州撲克起手牌勝率表：2～9 人桌">
+<meta property="og:description" content="每一手起手牌在 2 到 9 人桌的翻牌前全押勝率，德州和短牌都有；還能看每個位置後面有人比你強的機率。">
+<meta property="og:image" content="https://holdemforge.com/calc/img/og-zh-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="德州撲克起手牌勝率表：2～9 人桌">
+<meta name="twitter:description" content="每一手起手牌在 2 到 9 人桌的翻牌前全押勝率，德州和短牌都有；還能看每個位置後面有人比你強的機率。">
+<meta name="twitter:image" content="https://holdemforge.com/calc/img/og-zh-v2.jpg">
+<link rel="preload" href="/calc/fonts/cinzel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/calc/base.css">
+<link rel="stylesheet" href="/calc/calc.css">
+<link rel="stylesheet" href="/calc/chart.css">
+<link rel="modulepreload" href="/calc/chart-data.js">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://holdemforge.com/#org","name":"HoldemForge","url":"https://holdemforge.com/","logo":"https://holdemforge.com/assets/img/icon-512.png"},
+ {"@type":"Dataset","@id":"https://holdemforge.com/zh-hant/poker-starting-hand-chart/#data","name":"德州撲克起手牌勝率表：每手起手牌在 2～9 人桌的翻牌前全押勝率","description":"德州撲克 169 種、短牌 81 種起手牌，翻牌前全押對 1 到 8 手隨機牌的勝率（贏的局數加平分份額），蒙特卡洛模擬，每格 95% 信賴水準下誤差不超過 ±0.05 個百分點；另有每手牌後面還沒行動的人裡至少一人拿著勝率更高的起手牌的機率。","url":"https://holdemforge.com/zh-hant/poker-starting-hand-chart/","inLanguage":"zh-Hant","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"creator":{"@id":"https://holdemforge.com/#org"},"keywords":["德州撲克","起手牌","勝率表","短牌"],"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://github.com/HoldemForge/poker-odds-calculator/blob/main/data/starting-hands/equity-holdem.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://github.com/HoldemForge/poker-odds-calculator/blob/main/data/starting-hands/equity-short-deck.csv"}]}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/zh-hant/" aria-label="HoldemForge 首頁"><img src="/calc/img/logo-dark-bg.svg" alt="HoldemForge" width="1492" height="238"></a>
+    <nav aria-label="主導航">
+      <a class="hide-sm" href="/zh-hant/#app">介面</a>
+      <a class="hide-sm" href="/zh-hant/#features">功能</a>
+      <a class="hide-sm" href="/zh-hant/#pricing">價格</a>
+      <a class="hide-sm" href="/zh/poker-odds-calculator/">勝率計算器</a>
+      <a class="hide-sm" href="/zh-hant/poker-starting-hand-chart/" aria-current="page">起手牌勝率表</a>
+      <details class="lang-menu"><summary title="語言"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></svg><span>繁體中文</span></summary><div class="lang-list"><a href="/zh/poker-starting-hand-chart/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a class="on" aria-current="true" href="/zh-hant/poker-starting-hand-chart/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/poker-starting-hand-chart/" hreflang="en" lang="en">English</a></div></details><script src="/calc/lang-menu.js" defer></script>
+      <a class="btn gold" href="/zh-hant/#contact">聯絡我們</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="calc-top">
+  <div class="wrap">
+    <h1>德州撲克起手牌勝率表</h1>
+    <p class="sub">169 手起手牌在 2 到 9 人桌的勝率，翻牌前全押、對手拿隨機牌。短牌一樣能看。點任意一手牌，看它隨人數怎麼變、坐在每個位置時後面有人比你強的機率。</p>
+
+    <div class="ch-controls">
+      <div class="ch-ctl"><span class="lab" aria-hidden="true">玩法</span>
+        <fieldset class="games"><legend>玩法</legend>
+          <label><input type="radio" name="ch-game" value="holdem" checked><span>德州撲克</span></label>
+          <label><input type="radio" name="ch-game" value="short-deck"><span>短牌</span></label>
+        </fieldset></div>
+      <div class="ch-ctl"><span class="lab" aria-hidden="true">人數</span>
+        <fieldset class="games ch-players"><legend>牌桌人數</legend>
+          <label><input type="radio" name="ch-players" value="2"><span>2</span></label>
+          <label><input type="radio" name="ch-players" value="3"><span>3</span></label>
+          <label><input type="radio" name="ch-players" value="4"><span>4</span></label>
+          <label><input type="radio" name="ch-players" value="5"><span>5</span></label>
+          <label><input type="radio" name="ch-players" value="6"><span>6</span></label>
+          <label><input type="radio" name="ch-players" value="7"><span>7</span></label>
+          <label><input type="radio" name="ch-players" value="8"><span>8</span></label>
+          <label><input type="radio" name="ch-players" value="9" checked><span>9</span></label>
+        </fieldset></div>
+      <div class="ch-ctl"><span class="lab" aria-hidden="true">顯示</span>
+        <fieldset class="games"><legend>顯示方式</legend>
+          <label><input type="radio" name="ch-view" value="map" checked><span>熱力圖</span></label>
+          <label><input type="radio" name="ch-view" value="table"><span>排名表</span></label>
+        </fieldset></div>
+    </div>
+
+    <div class="ch-main">
+      <div>
+        <noscript><p class="calc-noscript">勝率表需要 JavaScript，請先在瀏覽器中啟用。</p></noscript>
+        <div class="ch-grid" id="ch-grid" role="grid" aria-label="起手牌"></div>
+        <div id="ch-table" hidden></div>
+        <div class="ch-legend" id="ch-legend"></div>
+        <p class="ch-note">右上半是同花，左下半是不同花，對角線是對子。格子裡的數字是勝率（%）。</p>
+      </div>
+      <aside class="ch-panel" id="ch-panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>怎麼算的</h2>
+    <div class="how">
+      <div class="how-text">
+        <p><b>勝率是什麼。</b>這手牌翻牌前全押，和 N−1 個拿隨機兩張牌的對手一路發到河牌；贏下的局數，加上平分時分到的那一份，除以總局數。沒有棄牌、沒有加註，比的是牌本身，不是打法。</p>
+        <p><b>怎麼算的。</b>用 <a href="https://github.com/HoldemForge/holdem-core" rel="noopener">holdem-core</a> 做蒙特卡洛模擬。每個格子先試算 20 萬局，再按需要加到 78 萬～384 萬局，保證誤差不超過 ±0.05 個百分點（95% 信賴水準）。隨機數用固定種子，拿開源的生成腳本重跑，得到的數一模一樣。</p>
+        <p><b>後面有人比你強。</b>同樣人數的桌上，勝率排名比你高的起手牌算「比你強」。表裡給的是：你後面還沒行動的人裡，至少一個拿著這種牌的機率，每格模擬 400 萬局。他們的牌是隨機發的，不考慮他們會不會跟。</p>
+        <p>位置只決定你後面還剩幾個人，不改變這手牌的勝率。</p>
+      </div>
+      <dl class="terms">
+        <div><dt>勝率</dt><dd>贏下的局數加上平分的份額。N 人桌上所有起手牌的平均勝率是 1/N，也就是平均份額。</dd></div>
+        <div><dt>前百分之幾</dt><dd>全部 1326 種兩張牌組合（短牌 630 種）裡，排在這手牌及以上的佔多少。</dd></div>
+        <div><dt>位置</dt><dd>按翻牌前行動順序：UTG 槍口位、UTG+1、UTG+2、LJ 低劫位、HJ 劫持位、CO 關煞位、BTN 按鈕位、SB 小盲位、BB 大盲位。人少時從最前面的位置減起。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>常見問題</h2>
+    <div class="faq">
+      <div><h3>為什麼人一多，同花連張的排名往上走？</h3><p>人多時，最後贏下底池通常要更大的牌，能湊成同花、順子的牌就值錢了；不同花的「A 帶小牌」反過來往下掉。87s 單挑排第 100，九人桌排第 49；A2o 單挑排第 60，九人桌掉到第 108。</p></div>
+      <div><h3>為什麼沒有「每個位置該玩哪些牌」？</h3><p>那要看別人怎麼打、籌碼多深、下注多大，得用解算器算一整套策略。只憑勝率說某個位置該玩哪些牌，等於編。這張表只放能算準的數。</p></div>
+      <div><h3>為什麼和網上別的表差一點？</h3><p>很多表只模擬了幾萬到十幾萬局，誤差有 0.1～0.5 個百分點；也有的只算「贏」，沒算平分。我們每格幾十萬到幾百萬局，誤差 ±0.05，平分按份額算進去。</p></div>
+      <div><h3>短牌有什麼不同？</h3><p>去掉 2 到 5，只剩 36 張牌；同花大於葫蘆，順子大於三條，A-6-7-8-9 也算順子。牌少了，順子好成，排名和德州差別不小：九人桌 JTs 排第 3，在 QQ 前面。</p></div>
+      <div><h3>資料能拿去用嗎？</h3><p>能。全部數字以 CSV 表格放在 <a href="https://github.com/HoldemForge/poker-odds-calculator/tree/main/data/starting-hands" rel="noopener">GitHub</a> 上，和生成它們的腳本一起，MIT 許可。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="holdem-core">
+  <div class="wrap">
+    <p class="kicker">開源 · MIT 許可</p>
+    <h2>由 <span class="nobr">holdem-core</span> 計算</h2>
+    <div class="engine">
+      <div>
+        <p class="lead"><a href="https://github.com/HoldemForge/holdem-core" rel="noopener"><b>holdem-core</b></a> 是我們自研並開源的撲克演算法庫。單核每秒判斷 2000 多萬手七張牌，比常見的 JavaScript 開源庫更快；1.3 億種七張牌組合全部窮舉驗證，勝率結果與獨立實現逐手一致。整個庫 41 KB，直接在瀏覽器裡執行。</p>
+        <div class="ways"><a class="btn line" href="https://github.com/HoldemForge/holdem-core" rel="noopener">在 GitHub 檢視 holdem-core</a> <a class="btn line" href="/zh/poker-odds-calculator/">試試勝率計算器</a></div>
+      </div>
+<pre class="code" aria-label="代码示例" lang="en"><code><span class="c">// npm install holdem-core</span>
+import { calculateRangeEquity }
+  from 'holdem-core';
+
+<span class="c">// AKs against eight random hands</span>
+calculateRangeEquity(
+  ['AKs', ...Array(8).fill('random')],
+  { iterations: 1_000_000 },
+).players[0].equity;
+<span class="c">// → about 0.2265</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="platform" class="more">
+  <div class="wrap">
+    <p class="kicker">這張表的出品方</p>
+    <h2>想開自己的撲克俱樂部？</h2>
+    <p>HoldemForge 是一套可以自己部署的撲克俱樂部平台，完整原始碼：德州撲克、短牌、奧馬哈多人牌桌，私人俱樂部和管理後台，一個腳本裝到你自己的伺服器上，用你自己的品牌。</p>
+    <div class="ways"><a class="btn gold" href="/zh-hant/">瞭解 HoldemForge 平台</a> <a class="btn line" href="/zh-hant/poker-club-app/">自建俱樂部怎麼做</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="/calc/img/mark-gold.svg" alt="" width="40" height="28">
+    <p>HoldemForge 是一家獨立的撲克軟體工作室。© 2026 HoldemForge</p>
+    <div class="links">
+      <a href="https://github.com/HoldemForge" rel="noopener">GitHub</a>
+      <a href="/zh/poker-odds-calculator/">勝率計算器</a>
+      <a href="/zh-hant/poker-starting-hand-chart/" aria-current="page">起手牌勝率表</a>
+      <a href="/zh/poker-starting-hand-chart/" hreflang="zh-Hans" lang="zh-Hans">简体</a>
+      <a href="/poker-starting-hand-chart/" hreflang="en" lang="en">English</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/calc/chart.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poker Starting Hand Chart: Equity of All 169 Hands at 2–9 Players (Hold'em &amp; Short Deck) | HoldemForge</title>
+<meta name="description" content="Preflop all-in equity of every Texas Hold'em and Short Deck starting hand at tables of 2 to 9 players, accurate to ±0.05 points, plus the chance that someone behind you holds a better hand from each seat. Free heat map and sortable rankings.">
+<link rel="canonical" href="https://holdemforge.com/poker-starting-hand-chart/">
+<link rel="alternate" hreflang="en" href="https://holdemforge.com/poker-starting-hand-chart/">
+<link rel="alternate" hreflang="zh-Hans" href="https://holdemforge.com/zh/poker-starting-hand-chart/">
+<link rel="alternate" hreflang="zh-Hant" href="https://holdemforge.com/zh-hant/poker-starting-hand-chart/">
+<link rel="alternate" hreflang="x-default" href="https://holdemforge.com/poker-starting-hand-chart/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#17100A">
+<link rel="icon" href="/calc/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="/calc/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/calc/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HoldemForge">
+<meta property="og:url" content="https://holdemforge.com/poker-starting-hand-chart/">
+<meta property="og:title" content="Poker Starting Hand Chart: Equity at 2–9 Players">
+<meta property="og:description" content="Every starting hand's preflop all-in equity at 2 to 9 players, Hold'em and Short Deck, plus the chance someone behind you has a better hand from each seat.">
+<meta property="og:image" content="https://holdemforge.com/calc/img/og-en-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Poker Starting Hand Chart: Equity at 2–9 Players">
+<meta name="twitter:description" content="Every starting hand's preflop all-in equity at 2 to 9 players, Hold'em and Short Deck, plus the chance someone behind you has a better hand from each seat.">
+<meta name="twitter:image" content="https://holdemforge.com/calc/img/og-en-v2.jpg">
+<link rel="preload" href="/calc/fonts/cinzel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/calc/base.css">
+<link rel="stylesheet" href="/calc/calc.css">
+<link rel="stylesheet" href="/calc/chart.css">
+<link rel="modulepreload" href="/calc/chart-data.js">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://holdemforge.com/#org","name":"HoldemForge","url":"https://holdemforge.com/","logo":"https://holdemforge.com/assets/img/icon-512.png"},
+ {"@type":"Dataset","@id":"https://holdemforge.com/poker-starting-hand-chart/#data","name":"Preflop all-in equity of every poker starting hand at 2 to 9 players","description":"Monte Carlo equity (wins plus split-pot share) of all 169 Texas Hold'em and 81 Short Deck starting hand classes, all-in before the flop against 1 to 8 random hands, each within ±0.05 percentage points at 95% confidence, plus the chance that at least one of the players still to act holds a starting hand with higher equity.","url":"https://holdemforge.com/poker-starting-hand-chart/","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"creator":{"@id":"https://holdemforge.com/#org"},"keywords":["poker","starting hands","preflop equity","Texas Hold'em","Short Deck"],"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://github.com/HoldemForge/poker-odds-calculator/blob/main/data/starting-hands/equity-holdem.csv"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://github.com/HoldemForge/poker-odds-calculator/blob/main/data/starting-hands/equity-short-deck.csv"}]}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="HoldemForge home"><img src="/calc/img/logo-dark-bg.svg" alt="HoldemForge" width="1492" height="238"></a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="/#app">Screens</a>
+      <a class="hide-sm" href="/#features">Features</a>
+      <a class="hide-sm" href="/#deployment">Deployment</a>
+      <a class="hide-sm" href="/poker-odds-calculator/">Odds calculator</a>
+      <a class="hide-sm" href="/poker-starting-hand-chart/" aria-current="page">Starting hand chart</a>
+      <details class="lang-menu"><summary title="Language"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></svg><span>English</span></summary><div class="lang-list"><a href="/zh/poker-starting-hand-chart/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/zh-hant/poker-starting-hand-chart/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a class="on" aria-current="true" href="/poker-starting-hand-chart/" hreflang="en" lang="en">English</a></div></details><script src="/calc/lang-menu.js" defer></script>
+      <a class="btn gold" href="/#contact">Contact us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="calc-top">
+  <div class="wrap">
+    <h1>Poker Starting Hand Chart</h1>
+    <p class="sub">Equity for all 169 starting hands at tables of 2 to 9, all-in before the flop against random hands. Short Deck too. Pick any hand to see how it holds up as players are added, and how likely it is that someone behind you has a better hand, seat by seat.</p>
+
+    <div class="ch-controls">
+      <div class="ch-ctl"><span class="lab" aria-hidden="true">Game</span>
+        <fieldset class="games"><legend>Game</legend>
+          <label><input type="radio" name="ch-game" value="holdem" checked><span>Texas Hold'em</span></label>
+          <label><input type="radio" name="ch-game" value="short-deck"><span>Short Deck</span></label>
+        </fieldset></div>
+      <div class="ch-ctl"><span class="lab" aria-hidden="true">Players</span>
+        <fieldset class="games ch-players"><legend>Players at the table</legend>
+          <label><input type="radio" name="ch-players" value="2"><span>2</span></label>
+          <label><input type="radio" name="ch-players" value="3"><span>3</span></label>
+          <label><input type="radio" name="ch-players" value="4"><span>4</span></label>
+          <label><input type="radio" name="ch-players" value="5"><span>5</span></label>
+          <label><input type="radio" name="ch-players" value="6"><span>6</span></label>
+          <label><input type="radio" name="ch-players" value="7"><span>7</span></label>
+          <label><input type="radio" name="ch-players" value="8"><span>8</span></label>
+          <label><input type="radio" name="ch-players" value="9" checked><span>9</span></label>
+        </fieldset></div>
+      <div class="ch-ctl"><span class="lab" aria-hidden="true">View</span>
+        <fieldset class="games"><legend>View</legend>
+          <label><input type="radio" name="ch-view" value="map" checked><span>Heat map</span></label>
+          <label><input type="radio" name="ch-view" value="table"><span>Rankings</span></label>
+        </fieldset></div>
+    </div>
+
+    <div class="ch-main">
+      <div>
+        <noscript><p class="calc-noscript">The chart needs JavaScript. Please turn it on to use it.</p></noscript>
+        <div class="ch-grid" id="ch-grid" role="grid" aria-label="Starting hands"></div>
+        <div id="ch-table" hidden></div>
+        <div class="ch-legend" id="ch-legend"></div>
+        <p class="ch-note">Suited hands above the diagonal, offsuit below, pairs on it. Each cell shows equity in percent.</p>
+      </div>
+      <aside class="ch-panel" id="ch-panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it is computed</h2>
+    <div class="how">
+      <div class="how-text">
+        <p><b>What equity means here.</b> The hand is all-in before the flop against N−1 random hands, and the board runs out to the river. Equity is the pots it wins plus its share of split pots, divided by the deals played. Nobody folds or raises, so it measures the cards, not the play.</p>
+        <p><b>How it is computed.</b> Monte Carlo simulation with <a href="https://github.com/HoldemForge/holdem-core" rel="noopener">holdem-core</a>. Each cell starts with 200,000 deals to estimate the figure, then runs 0.78 to 3.84 million so the 95% margin of error stays within ±0.05 percentage points. The random numbers come from fixed seeds, so anyone who reruns the open-source script gets exactly the same numbers.</p>
+        <p><b>Someone behind is better.</b> A hand ranks above yours if its equity at the same table size is higher. For each seat, the chart shows the chance that at least one of the players still to act after you holds such a hand, from 4 million deals per cell. Their cards are random; whether they would call is not modelled.</p>
+        <p>Your seat only sets how many players are left behind you. It does not change the equity of your hand.</p>
+      </div>
+      <dl class="terms">
+        <div><dt>Equity</dt><dd>Outright wins plus the share of split pots. At a table of N, the average over all hands is 1/N, the fair share.</dd></div>
+        <div><dt>Top %</dt><dd>How much of all 1,326 two-card combinations (630 in Short Deck) ranks at or above this hand.</dd></div>
+        <div><dt>Seats</dt><dd>In preflop order: UTG (under the gun), UTG+1, UTG+2, LJ (lojack), HJ (hijack), CO (cutoff), BTN (button), SB and BB (the blinds). Short-handed tables drop the earliest seats.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <div><h3>Why do suited connectors climb as players are added?</h3><p>With more players the winning hand is usually bigger, so hands that make flushes and straights gain value, while offsuit aces with a small kicker fall. 87s ranks 100th heads-up and 49th at nine players; A2o falls from 60th to 108th.</p></div>
+      <div><h3>Why is there no “which hands to play from each seat”?</h3><p>That depends on how others play, stack depth and bet sizes, and needs a solver to work out a full strategy. Calling a range correct from equity alone would be guesswork, so this chart only shows what can be computed exactly.</p></div>
+      <div><h3>Why do the numbers differ slightly from other charts?</h3><p>Many charts run tens of thousands to a couple of hundred thousand deals, with errors of 0.1 to 0.5 points, and some count only outright wins. Each cell here runs hundreds of thousands to millions of deals, is accurate to ±0.05 points, and counts split pots by share.</p></div>
+      <div><h3>How is Short Deck different?</h3><p>The 2s through 5s are removed, leaving 36 cards; a flush beats a full house, a straight beats three of a kind, and A-6-7-8-9 is a straight. Straights come easily, so the rankings move a lot: at nine players JTs ranks 3rd, ahead of QQ.</p></div>
+      <div><h3>Can I use the data?</h3><p>Yes. The numbers are on <a href="https://github.com/HoldemForge/poker-odds-calculator/tree/main/data/starting-hands" rel="noopener">GitHub as CSV</a>, together with the script that produced them, under the MIT licence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="holdem-core">
+  <div class="wrap">
+    <p class="kicker">Open source · MIT</p>
+    <h2>Computed with <span class="nobr">holdem-core</span></h2>
+    <div class="engine">
+      <div>
+        <p class="lead"><a href="https://github.com/HoldemForge/holdem-core" rel="noopener"><b>holdem-core</b></a> is our open-source poker engine. It evaluates over 20 million seven-card hands per second on a single core, faster than common JavaScript evaluators. All 133 million seven-card combinations are verified exhaustively, and its equity results match an independent implementation hand for hand. The whole library is 41 KB and runs in the browser.</p>
+        <div class="ways"><a class="btn line" href="https://github.com/HoldemForge/holdem-core" rel="noopener">holdem-core on GitHub</a> <a class="btn line" href="/poker-odds-calculator/">Try the odds calculator</a></div>
+      </div>
+<pre class="code" aria-label="Code example"><code><span class="c">// npm install holdem-core</span>
+import { calculateRangeEquity }
+  from 'holdem-core';
+
+<span class="c">// AKs against eight random hands</span>
+calculateRangeEquity(
+  ['AKs', ...Array(8).fill('random')],
+  { iterations: 1_000_000 },
+).players[0].equity;
+<span class="c">// → about 0.2265</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="platform" class="more">
+  <div class="wrap">
+    <p class="kicker">From the makers of this chart</p>
+    <h2>Run your own poker club</h2>
+    <p>HoldemForge is a self-hosted poker club platform with full source code: multiplayer tables for Texas Hold'em, Short Deck and Omaha, private clubs and admin panels, installed on your own server with one script and under your own brand.</p>
+    <div class="ways"><a class="btn gold" href="/">See the platform</a> <a class="btn line" href="/#contact">Contact us</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="/calc/img/mark-gold.svg" alt="" width="40" height="28">
+    <p>HoldemForge is an independent studio that builds poker software. © 2026 HoldemForge</p>
+    <div class="links">
+      <a href="https://github.com/HoldemForge" rel="noopener">GitHub</a>
+      <a href="/poker-odds-calculator/">Odds calculator</a>
+      <a href="/poker-starting-hand-chart/" aria-current="page">Starting hand chart</a>
+      <a href="/zh/poker-starting-hand-chart/" hreflang="zh-Hans" lang="zh-CN">中文</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/calc/chart.js"></script>
+</body>
+</html>
