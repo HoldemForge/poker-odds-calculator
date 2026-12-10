@@ -4,6 +4,8 @@
 // Cards are integers 0..51 as in holdem-core: rank * 4 + suit (rank 0 = deuce … 12 = ace; suit 0 c, 1 d, 2 h, 3 s).
 // The short deck is the 36 cards from six up (card >= 16). The game is kept in the address as ?game=short-deck / omaha.
 
+import { HAND_ORDER } from './hand-order.js';
+
 const ZH = document.documentElement.lang.indexOf('zh') === 0;
 const SHOW = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 const RANK_KEYS = '23456789tjqka';
@@ -76,6 +78,15 @@ const T = ZH
       rangeEmpty: '可写 QQ+、AKs、T9s-65s、random',
       needRange: (n, tok) => (tok ? `玩家 ${n} 的范围里「${tok}」看不懂，可以写 QQ+、AKs、T9s-65s 或 random。` : `请给玩家 ${n} 填一个范围，例如 QQ+, AKs。`),
       clash: '这些手牌没法同时发出：每种组合都会和其他玩家、公共牌或死牌撞牌。',
+      gridBtn: '选范围',
+      gridBtnLabel: (n) => `玩家 ${n}：在手牌矩阵里选范围`,
+      gridTitle: (n) => `玩家 ${n} 的范围`,
+      gridSum: (n, p) => `已选 ${num.format(n)} 种组合，占全部起手牌的 ${p}`,
+      gridTop: (x) => `按强弱选：前 ${x}%`,
+      gridQuick: { clear: '清空', pairs: '所有对子', aces: '所有同花 A', all: '全部' },
+      gridHint: '按住拖动可以一次选一片。对角线是对子，右上是同花，左下是不同花。强弱按对一手随机牌的胜率排序。',
+      gridCell: (k, on, part) => `${k}${k.length === 2 ? ' 对子' : k[2] === 's' ? ' 同花' : ' 不同花'}${on ? '，已选' : part ? '，选了一部分' : ''}`,
+      gridDone: '完成', close: '关闭',
     }
   : {
       player: (n) => `Player ${n}`,
@@ -130,6 +141,15 @@ const T = ZH
       rangeEmpty: 'Try QQ+, AKs, T9s-65s or random',
       needRange: (n, tok) => (tok ? `Player ${n}’s range: can’t read “${tok}”. Try notation like QQ+, AKs, T9s-65s or random.` : `Player ${n} needs a range, such as QQ+, AKs.`),
       clash: 'These hands can’t all be dealt at once: every combination shares a card with another player, the board or the dead cards.',
+      gridBtn: 'Grid',
+      gridBtnLabel: (n) => `Player ${n}: pick a range on the hand grid`,
+      gridTitle: (n) => `Player ${n}’s range`,
+      gridSum: (n, p) => `${num.format(n)} combos selected, ${p} of all starting hands`,
+      gridTop: (x) => `By strength: top ${x}%`,
+      gridQuick: { clear: 'Clear', pairs: 'All pairs', aces: 'All suited aces', all: 'All' },
+      gridHint: 'Drag to paint several hands at once. Pairs are on the diagonal, suited hands above it, offsuit below. Strength is equity against one random hand.',
+      gridCell: (k, on, part) => `${k}${k.length === 2 ? ', pair' : k[2] === 's' ? ', suited' : ', offsuit'}${on ? ', selected' : part ? ', partly selected' : ''}`,
+      gridDone: 'Done', close: 'Close',
     };
 
 // "Load example" presets per game: two-character cards, rank then suit; { r } is a range.
@@ -192,6 +212,7 @@ const SUIT_SHAPES = [
 const icon = (d) => svg('ico', [['path', { d }]]);
 const PLUS = 'M12 5v14M5 12h14';
 const CROSS = 'M6.5 6.5l11 11M17.5 6.5l-11 11';
+const GRID_ICON = [[0, 0], [8, 0], [16, 0], [0, 8], [8, 8], [16, 8], [0, 16], [8, 16], [16, 16]].map(([x, y]) => ['rect', { x: x + 2, y: y + 2, width: 5, height: 5, rx: 1 }]);
 
 function face(c) {
   const f = el('span', 'face ' + ((c & 3) === 1 || (c & 3) === 2 ? 'red' : 'blk'));
@@ -366,7 +387,15 @@ function seat(i, r, best, animate) {
     hint.id = 'rh' + i;
     input.setAttribute('aria-describedby', hint.id);
     if (h.err) input.setAttribute('aria-invalid', 'true');
-    hand.append(input, hint);
+    const g = el('button', 'range-grid');
+    g.type = 'button';
+    g.dataset.f = 'g' + i;
+    g.dataset.grid = i;
+    g.setAttribute('aria-label', T.gridBtnLabel(i + 1));
+    g.append(svg('ico', GRID_ICON), el('span', null, T.gridBtn));
+    const row = el('div', 'range-row');
+    row.append(input, g);
+    hand.append(row, hint);
   } else {
     hand = el('div', 'seat-cards');
     for (let j = 0; j < hole(); j++) hand.append(slot({ g: 'p', i, j }, S.players[i][j]));
@@ -827,6 +856,300 @@ elRemove.addEventListener('click', () => {
   dlg.close();
 });
 
+// ---------- range grid ----------
+// A 13 x 13 hand grid (9 x 9 in the short deck): pairs on the diagonal, suited hands above it, offsuit below.
+// The grid and the range box stay in step: picking cells writes standard notation ("QQ+, ATs+, KQo"),
+// and the grid reads whatever is typed (an exact hand such as "AsKs" shows as a partly selected cell).
+const gRanks = () => (S.game === 'short-deck' ? 'AKQJT9876' : 'AKQJT98765432');
+const FULL = (k) => (k.length === 2 ? 6 : k[2] === 's' ? 4 : 12);
+const gdlg = el('dialog', 'picker rgrid');
+gdlg.id = 'rgrid';
+gdlg.setAttribute('aria-labelledby', 'rgrid-title');
+const gIn = el('div', 'picker-in');
+const gHead = el('div', 'picker-head');
+const gTitles = el('div', 'picker-titles');
+const gTitle = el('h2');
+gTitle.id = 'rgrid-title';
+const gSum = el('p');
+gSum.setAttribute('role', 'status');
+gTitles.append(gTitle, gSum);
+const gX = el('button', 'picker-x');
+gX.type = 'button';
+gX.setAttribute('aria-label', T.close);
+gX.append(icon(CROSS));
+gHead.append(gTitles, gX);
+const gTools = el('div', 'rg-tools');
+const gTopLabel = el('label', 'rg-top');
+const gTopText = el('span');
+const gTop = el('input');
+gTop.type = 'range';
+gTop.min = '0';
+gTop.max = '100';
+gTop.step = '1';
+gTopLabel.append(gTopText, gTop);
+const gQuick = el('div', 'rg-quick');
+for (const q of ['clear', 'pairs', 'aces', 'all']) {
+  const b = el('button', 'chip', T.gridQuick[q]);
+  b.type = 'button';
+  b.dataset.q = q;
+  gQuick.append(b);
+}
+gTools.append(gTopLabel, gQuick);
+const gGrid = el('div', 'rg');
+gGrid.setAttribute('role', 'group');
+const gFoot = el('div', 'picker-foot');
+const gHint = el('p', 'rg-hint', T.gridHint);
+const gDone = el('button', 'btn gold', T.gridDone);
+gDone.type = 'button';
+gFoot.append(gHint, gDone);
+gIn.append(gHead, gTools, gGrid, gFoot);
+gdlg.append(gIn);
+document.body.append(gdlg);
+
+let gi = -1; // the player whose range is open
+let gDirty = false;
+const gSel = new Set(); // fully selected classes
+const gPart = new Map(); // class -> exact combos, when only some of a class is in the range
+const gCells = new Map(); // class -> button
+
+function gClasses() {
+  const R = gRanks();
+  const out = [];
+  for (let i = 0; i < R.length; i++)
+    for (let j = 0; j < R.length; j++) out.push(i === j ? R[i] + R[i] : i < j ? R[i] + R[j] + 's' : R[j] + R[i] + 'o');
+  return out;
+}
+
+function gRead(text) {
+  gSel.clear();
+  gPart.clear();
+  const t = tidyRange(text);
+  if (!t || !lib) return;
+  let combos;
+  try {
+    combos = lib.parseRange(t, { game: S.game });
+  } catch {
+    return; // unreadable text: start from an empty grid; the box keeps what was typed until a cell is picked
+  }
+  for (const c of combos) {
+    const k = lib.comboClass(c);
+    if (!gPart.has(k)) gPart.set(k, []);
+    gPart.get(k).push(c);
+  }
+  for (const [k, cs] of gPart) if (cs.length >= FULL(k)) {
+    gSel.add(k);
+    gPart.delete(k);
+  }
+}
+
+// Runs of neighbouring ranks become "QQ+", "JJ-99", "ATs+", "KTs-K8s"; anything partial is written card by card.
+function gWrite() {
+  const R = gRanks();
+  const n = R.length;
+  if (gSel.size === n * n && !gPart.size) return 'random';
+  const out = [];
+  const runs = (idx, has) => {
+    const rs = [];
+    let start = -1;
+    for (let p = 0; p <= idx.length; p++) {
+      const on = p < idx.length && has(idx[p]);
+      if (on && start < 0) start = p;
+      if (!on && start >= 0) {
+        rs.push([idx[start], idx[p - 1]]);
+        start = -1;
+      }
+    }
+    return rs;
+  };
+  const all = [...Array(n).keys()];
+  for (const [a, b] of runs(all, (x) => gSel.has(R[x] + R[x]))) {
+    const pa = R[a] + R[a];
+    const pb = R[b] + R[b];
+    out.push(a === b ? pa : a === 0 ? pb + '+' : `${pa}-${pb}`);
+  }
+  for (const t of ['s', 'o'])
+    for (let h = 0; h < n - 1; h++) {
+      const lows = all.slice(h + 1);
+      for (const [a, b] of runs(lows, (x) => gSel.has(R[h] + R[x] + t))) {
+        const ka = R[h] + R[a] + t;
+        const kb = R[h] + R[b] + t;
+        out.push(a === b ? ka : a === h + 1 ? kb + '+' : `${ka}-${kb}`);
+      }
+    }
+  for (const cs of gPart.values()) for (const c of cs) out.push(cardText(c[0]) + cardText(c[1]));
+  return out.join(', ');
+}
+
+const gCount = () => [...gSel].reduce((s, k) => s + FULL(k), 0) + [...gPart.values()].reduce((s, cs) => s + cs.length, 0);
+const gTotal = () => (S.game === 'short-deck' ? 630 : 1326);
+
+function gPaintCell(k) {
+  const b = gCells.get(k);
+  if (!b) return;
+  const on = gSel.has(k);
+  const part = !on && gPart.has(k);
+  b.classList.toggle('on', on);
+  b.classList.toggle('part', part);
+  b.setAttribute('aria-pressed', on ? 'true' : part ? 'mixed' : 'false');
+  b.setAttribute('aria-label', T.gridCell(k, on, part));
+}
+
+function gSync(fromSlider) {
+  const n = gCount();
+  const share = n / gTotal();
+  gSum.textContent = T.gridSum(n, (share * 100).toFixed(1) + '%');
+  if (!fromSlider) gTop.value = String(Math.round(share * 100));
+  gTopText.textContent = T.gridTop(gTop.value);
+}
+
+function gChanged(fromSlider) {
+  gDirty = true;
+  S.ranges[gi] = gWrite();
+  gSync(fromSlider);
+}
+
+function gSet(k, on) {
+  if (gSel.has(k) === on && !gPart.has(k)) return;
+  gPart.delete(k);
+  if (on) gSel.add(k);
+  else gSel.delete(k);
+  gPaintCell(k);
+  gChanged();
+}
+
+function gBuild() {
+  const R = gRanks();
+  gGrid.style.setProperty('--n', R.length);
+  gGrid.dataset.game = S.game;
+  gCells.clear();
+  const cells = gClasses().map((k, idx) => {
+    const b = el('button', 'rc ' + (k.length === 2 ? 'rc-pair' : k[2] === 's' ? 'rc-suit' : 'rc-off'), k.length === 2 ? k : k.slice(0, 2) + k[2]);
+    b.type = 'button';
+    b.tabIndex = idx === 0 ? 0 : -1;
+    b.dataset.k = k;
+    gCells.set(k, b);
+    return b;
+  });
+  gGrid.replaceChildren(...cells);
+  for (const k of gCells.keys()) gPaintCell(k);
+}
+
+async function openGrid(i) {
+  if (busy) return;
+  if (!lib) lib = await import('./holdem-core.js');
+  gi = i;
+  gDirty = false;
+  gTitle.textContent = T.gridTitle(i + 1);
+  gRead(S.ranges[i]);
+  gBuild();
+  gSync();
+  gdlg.dataset.game = S.game;
+  if (!gdlg.open) gdlg.showModal();
+  const first = gCells.values().next().value;
+  if (first) first.focus();
+}
+
+// Painting: press on a cell, drag across others; the first cell decides whether this stroke selects or clears.
+let gPaint = null;
+gGrid.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('.rc');
+  if (!b || e.button > 0) return;
+  e.preventDefault();
+  gPaint = !gSel.has(b.dataset.k);
+  gSet(b.dataset.k, gPaint);
+  b.focus({ preventScroll: true });
+  try {
+    gGrid.setPointerCapture(e.pointerId);
+  } catch {}
+});
+gGrid.addEventListener('pointermove', (e) => {
+  if (gPaint == null) return;
+  const t = document.elementFromPoint(e.clientX, e.clientY);
+  const b = t && t.closest && t.closest('.rc');
+  if (b && gGrid.contains(b)) gSet(b.dataset.k, gPaint);
+});
+const gStop = () => (gPaint = null);
+gGrid.addEventListener('pointerup', gStop);
+gGrid.addEventListener('pointercancel', gStop);
+gGrid.addEventListener('lostpointercapture', gStop);
+gGrid.addEventListener('click', (e) => {
+  if (e.detail !== 0) return; // pointer clicks were handled on pointerdown; this is the keyboard
+  const b = e.target.closest('.rc');
+  if (b) gSet(b.dataset.k, !gSel.has(b.dataset.k));
+});
+gGrid.addEventListener('keydown', (e) => {
+  const b = e.target.closest('.rc');
+  if (!b) return;
+  const n = gRanks().length;
+  const cells = [...gCells.values()];
+  const at = cells.indexOf(b);
+  const r = Math.floor(at / n);
+  const c = at % n;
+  let to = -1;
+  if (e.key === 'ArrowRight') to = r * n + Math.min(n - 1, c + 1);
+  else if (e.key === 'ArrowLeft') to = r * n + Math.max(0, c - 1);
+  else if (e.key === 'ArrowDown') to = Math.min(n - 1, r + 1) * n + c;
+  else if (e.key === 'ArrowUp') to = Math.max(0, r - 1) * n + c;
+  else return;
+  e.preventDefault();
+  b.tabIndex = -1;
+  cells[to].tabIndex = 0;
+  cells[to].focus();
+});
+
+gTop.addEventListener('input', () => {
+  const want = (+gTop.value / 100) * gTotal();
+  gSel.clear();
+  gPart.clear();
+  let n = 0;
+  for (const k of HAND_ORDER[S.game].split(' ')) {
+    if (n >= want - 1e-9) break;
+    gSel.add(k);
+    n += FULL(k);
+  }
+  for (const k of gCells.keys()) gPaintCell(k);
+  gChanged(true);
+});
+
+gQuick.addEventListener('click', (e) => {
+  const q = e.target.closest('[data-q]');
+  if (!q) return;
+  const R = gRanks();
+  const ks = gClasses();
+  let pick;
+  if (q.dataset.q === 'pairs') pick = ks.filter((k) => k.length === 2);
+  else if (q.dataset.q === 'aces') pick = ks.filter((k) => k[0] === R[0] && k[2] === 's');
+  else if (q.dataset.q === 'all') pick = ks;
+  if (q.dataset.q === 'clear') {
+    gSel.clear();
+    gPart.clear();
+  } else {
+    const on = !pick.every((k) => gSel.has(k)); // pressing it again clears that group
+    for (const k of pick) {
+      gPart.delete(k);
+      if (on) gSel.add(k);
+      else gSel.delete(k);
+    }
+  }
+  for (const k of gCells.keys()) gPaintCell(k);
+  gChanged();
+});
+
+gdlg.addEventListener('click', (e) => {
+  if (e.target !== gdlg) return;
+  const r = gdlg.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) gdlg.close();
+});
+gdlg.addEventListener('close', () => {
+  if (gdlg.open) return;
+  const i = gi;
+  gi = -1;
+  if (gDirty) changed();
+  focusF('g' + i);
+});
+gX.addEventListener('click', () => gdlg.close());
+gDone.addEventListener('click', () => gdlg.close());
+
 // ---------- game ----------
 const elGames = document.querySelectorAll('input[name="game"]');
 const elH1 = $('#calc-h1');
@@ -894,6 +1217,8 @@ root.addEventListener('click', (e) => {
   if (x) return removePlayer(+x.dataset.rm);
   const m = e.target.closest('.seat-mode');
   if (m) return toggleMode(+m.dataset.mode);
+  const gb = e.target.closest('.range-grid');
+  if (gb) return openGrid(+gb.dataset.grid);
   if (e.target.closest('.seat-add')) return addPlayer();
   const ex = e.target.closest('[data-ex]');
   if (ex) return loadExample(+ex.dataset.ex);

@@ -275,3 +275,37 @@ footer a[aria-current="page"]{color:var(--bone)}
   .spin{animation:none;border-color:rgba(26,16,6,.55)}
 }
 .calc-status a{color:var(--gold-hi)}
+
+/* range grid: the button beside a range box, and the 13 x 13 (short deck 9 x 9) hand grid */
+.range-row{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.range-grid{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1.5px solid rgba(246,213,142,.42);background:rgba(5,22,14,.55);color:var(--gold-hi);font:600 15px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.range-grid:hover{border-color:var(--gold-hi)}
+.range-grid:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.range-grid .ico{width:17px;height:17px}
+.range-grid .ico rect{fill:currentColor;stroke:none}
+.picker.rgrid{width:min(760px,calc(100% - 32px))}
+.rg-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:0 22px 14px}
+.rg-top{display:flex;align-items:center;gap:12px;flex:1 1 280px;font-size:15px;color:var(--bone);white-space:nowrap}
+.rg-top span{min-width:9.5em}
+.rg-top input{flex:1;min-width:120px;accent-color:#E0A24A;cursor:pointer}
+.rg-quick{display:flex;flex-wrap:wrap;gap:8px}
+.rg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;padding:0 22px;touch-action:none;-webkit-user-select:none;user-select:none}
+.rc{aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:5px;font:600 13px/1 var(--sans);letter-spacing:-.01em;cursor:pointer;color:rgba(239,231,216,.8);display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.rc-pair{background:rgba(246,213,142,.16)}
+.rc-suit{background:rgba(255,255,255,.08)}
+.rc-off{background:rgba(0,0,0,.3)}
+.rc:hover{box-shadow:inset 0 0 0 1.5px rgba(246,213,142,.65)}
+.rc:focus-visible{outline:2px solid var(--gold-hi);outline-offset:1px;position:relative;z-index:1}
+.rc.on{background:linear-gradient(180deg,#F6D58E,#E0A24A);color:#2a1a08}
+.rc.part{background:linear-gradient(135deg,#E0A24A 0 50%,rgba(255,255,255,.08) 50% 100%);color:var(--bone)}
+.rg[data-game="short-deck"] .rc{font-size:16px}
+.rg-hint{margin:0 auto 0 0;font-size:14px;line-height:1.4;color:var(--muted);max-width:32em}
+@media (max-width:640px){
+  .picker.rgrid{width:100%}
+  .rg-tools{padding:0 14px 12px;gap:10px}
+  .rg{gap:2px;padding:0 10px}
+  .rc{font-size:9.5px;border-radius:3px;letter-spacing:-.03em}
+  .rg[data-game="short-deck"] .rc{font-size:13px}
+  .rg-hint{font-size:13px}
+  .range-grid{padding:0 10px;font-size:14px;height:34px}
+}
