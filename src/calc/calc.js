@@ -7,6 +7,7 @@
 import { HAND_ORDER } from './hand-order.js';
 
 const ZH = document.documentElement.lang.indexOf('zh') === 0;
+const HANT = document.documentElement.lang === 'zh-Hant'; // Traditional Chinese page: its own strings below, kept in step with the Simplified ones
 const SHOW = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 const RANK_KEYS = '23456789tjqka';
 const SUIT_KEYS = 'cdhs';
@@ -25,9 +26,72 @@ const EN_RANK = ['Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'
 const EN_SUIT = ['clubs', 'diamonds', 'hearts', 'spades'];
 const ZH_SUIT = ['梅花', '方块', '红桃', '黑桃'];
 const ZH_STREET = (j) => (j < 3 ? `翻牌第 ${j + 1} 张` : j === 3 ? '转牌' : '河牌');
+const HT_SUIT = ['梅花', '方塊', '紅心', '黑桃'];
+const HT_STREET = (j) => (j < 3 ? `翻牌第 ${j + 1} 張` : j === 3 ? '轉牌' : '河牌');
 const EN_STREET = (j) => (j < 3 ? `Flop card ${j + 1}` : j === 3 ? 'Turn' : 'River');
 
-const T = ZH
+const T = HANT
+  ? {
+      player: (n) => `玩家 ${n}`,
+      card: (c) => `${HT_SUIT[c & 3]} ${SHOW[c >> 2]}`,
+      suitRow: (s) => HT_SUIT[s],
+      flop: '翻牌', turn: '轉牌', river: '河牌',
+      where: (k) => (k.g === 'p' ? `玩家 ${k.i + 1} 第 ${k.j + 1} 張手牌` : k.g === 'b' ? `公共牌 ${HT_STREET(k.j)}` : `死牌第 ${k.j + 1} 張`),
+      empty: (w) => `${w}：未選，點一下選牌`,
+      filled: (w, c) => `${w}：${c}，點一下更換`,
+      addDead: '新增死牌',
+      addPlayer: '新增玩家',
+      removePlayer: (n) => `移除玩家 ${n}`,
+      equity: '權益', win: '勝率', tie: '平局率',
+      title: (k) => (k.g === 'p' ? `玩家 ${k.i + 1}` : k.g === 'b' ? '公共牌' : '死牌'),
+      sub: (k) => (k.g === 'p' ? `第 ${k.j + 1} 張手牌，共 ${hole()} 張` : k.g === 'b' ? (k.j < 3 ? `翻牌 · 第 ${k.j + 1} 張，共 3 張` : k.j === 3 ? '轉牌' : '河牌') : `第 ${k.j + 1} 張死牌`),
+      held: (h) => (h.g === 'p' ? `在玩家 ${h.i + 1} 手中` : h.g === 'b' ? '已在公共牌中' : '已標為死牌'),
+      taken: (c, h) => `${c} ${h}，不能重複使用。`,
+      selected: '目前選取',
+      calc: '計算', busy: '計算中…',
+      idle: () => (S.game === 'omaha' ? '給每位玩家選四張手牌，然後點「計算」。' : '給每位玩家選兩張手牌（或填一個範圍），然後點「計算」。'),
+      working: '正在計算…',
+      needCards: (ns) => `請給玩家 ${ns.join('、')} 選滿${hole() === 4 ? '四' : '兩'}張手牌。`,
+      boardCount: (n) => `公共牌只能是 0、3、4 或 5 張，現在是 ${n} 張：請補齊翻牌，或移除這些公共牌。`,
+      failed: '這次計算沒有完成，請再試一次。',
+      exactTag: '精確', mcTag: '估算', by: ['由 ', ' 計算'],
+      exact: (n) => `已逐一計算全部 ${n} 種可能的發牌，{t}。`,
+      complete: '公共牌已發完，結果是確定的。',
+      mc: (n) => `蒙特卡洛模擬：隨機發牌 ${n} 次，{t}。`,
+      exactR: (n) => `已逐一計算全部 ${n} 種手牌組合與發牌，{t}。`,
+      mcR: (n) => `蒙特卡洛模擬：隨機發手牌和公共牌 ${n} 次，{t}。`,
+      secs: (ms) => (ms < 10 ? '耗時不到 0.01 秒' : `耗時 ${(ms / 1000).toFixed(2)} 秒`),
+      mode: '範圍',
+      modeLabel: (n) => `玩家 ${n} 改用範圍`,
+      rangeLabel: (n) => `玩家 ${n} 的範圍`,
+      rangePh: '例如 QQ+, AKs',
+      combos: (n) => `${num.format(n)} 種組合`,
+      combosLeft: (m, n) => `去掉撞牌後剩 ${num.format(m)} / ${num.format(n)} 種組合`,
+      rangeBad: (tok) => `看不懂「${tok}」`,
+      rangeShort: (tok) => `「${tok}」要用到 2～5，短牌裡沒有`,
+      needRangeShort: (n, tok) => `玩家 ${n} 的範圍裡「${tok}」要用到 2～5，短牌裡沒有這些牌。`,
+      dropped: '短牌沒有 2～5，已把這些牌拿掉。',
+      ios: '在 iPhone / iPad 上：點瀏覽器的「分享」，再點「新增到主螢幕」。開啟是全螢幕的，斷網也能用。',
+      h1: { holdem: '德州撲克勝率計算器', 'short-deck': '短牌勝率計算器', omaha: '奧馬哈勝率計算器' },
+      note: {
+        holdem: '',
+        'short-deck': '短牌：去掉 2～5，共 36 張；同花大於葫蘆，A-6-7-8-9 是最小的順子。',
+        omaha: '奧馬哈：每人 4 張手牌，必須正好用其中 2 張，加上公共牌裡的 3 張。',
+      },
+      rangeEmpty: '可寫 QQ+、AKs、T9s-65s、random',
+      needRange: (n, tok) => (tok ? `玩家 ${n} 的範圍裡「${tok}」看不懂，可以寫 QQ+、AKs、T9s-65s 或 random。` : `請給玩家 ${n} 填一個範圍，例如 QQ+, AKs。`),
+      clash: '這些手牌沒法同時發出：每種組合都會和其他玩家、公共牌或死牌撞牌。',
+      gridBtn: '選範圍',
+      gridBtnLabel: (n) => `玩家 ${n}：在手牌矩陣裡選範圍`,
+      gridTitle: (n) => `玩家 ${n} 的範圍`,
+      gridSum: (n, p) => `已選 ${num.format(n)} 種組合，佔全部起手牌的 ${p}`,
+      gridTop: (x) => `按強弱選：前 ${x}%`,
+      gridQuick: { clear: '清空', pairs: '所有對子', aces: '所有同花 A', all: '全部' },
+      gridHint: '按住拖動可以一次選一片。對角線是對子，右上是同花，左下是不同花。強弱按對一手隨機牌的勝率排序。',
+      gridCell: (k, on, part) => `${k}${k.length === 2 ? ' 對子' : k[2] === 's' ? ' 同花' : ' 不同花'}${on ? '，已選' : part ? '，選了一部分' : ''}`,
+      gridDone: '完成', close: '關閉',
+    }
+  : ZH
   ? {
       player: (n) => `玩家 ${n}`,
       card: (c) => `${ZH_SUIT[c & 3]} ${SHOW[c >> 2]}`,
@@ -155,25 +219,25 @@ const T = ZH
 // "Load example" presets per game: two-character cards, rank then suit; { r } is a range.
 const EXAMPLES = {
   holdem: [
-    { en: 'AA vs KK', zh: 'AA vs KK', p: ['AsAh', 'KdKc'] },
-    { en: 'QQ vs AK', zh: 'QQ vs AK', p: ['QsQh', 'AdKc'] },
-    { en: 'Three-way', zh: '三人底池', p: ['AhKh', '7s7c', 'QdJd'] },
-    { en: 'Flush draw on the flop', zh: '翻牌：超对 vs 同花听牌', p: ['AcAd', 'KhQh'], b: 'Jh7h2s' },
-    { en: 'AK vs QQ+', zh: 'AK vs QQ+', p: ['AhKh', { r: 'QQ+' }] },
-    { en: 'Range vs range', zh: '范围对范围', p: [{ r: 'QQ+, AKs' }, { r: 'JJ-99, AQs' }], b: 'Kh7d2c' },
+    { en: 'AA vs KK', zh: 'AA vs KK', hant: 'AA vs KK', p: ['AsAh', 'KdKc'] },
+    { en: 'QQ vs AK', zh: 'QQ vs AK', hant: 'QQ vs AK', p: ['QsQh', 'AdKc'] },
+    { en: 'Three-way', zh: '三人底池', hant: '三人底池', p: ['AhKh', '7s7c', 'QdJd'] },
+    { en: 'Flush draw on the flop', zh: '翻牌：超对 vs 同花听牌', hant: '翻牌：超對 vs 同花聽牌', p: ['AcAd', 'KhQh'], b: 'Jh7h2s' },
+    { en: 'AK vs QQ+', zh: 'AK vs QQ+', hant: 'AK vs QQ+', p: ['AhKh', { r: 'QQ+' }] },
+    { en: 'Range vs range', zh: '范围对范围', hant: '範圍對範圍', p: [{ r: 'QQ+, AKs' }, { r: 'JJ-99, AQs' }], b: 'Kh7d2c' },
   ],
   'short-deck': [
-    { en: 'AA vs KK', zh: 'AA vs KK', p: ['AsAh', 'KdKc'] },
-    { en: 'QQ vs AK', zh: 'QQ vs AK', p: ['QsQh', 'AdKc'] },
-    { en: 'Three-way', zh: '三人底池', p: ['AhKh', '9s9c', 'JdTd'] },
-    { en: 'Flush draw on the flop', zh: '翻牌：超对 vs 同花听牌', p: ['AcAd', 'KhQh'], b: 'Jh7h6s' },
-    { en: 'Range vs range', zh: '范围对范围', p: [{ r: 'QQ+, AKs' }, { r: 'JJ-99, AQs' }], b: 'Kh7d6c' },
+    { en: 'AA vs KK', zh: 'AA vs KK', hant: 'AA vs KK', p: ['AsAh', 'KdKc'] },
+    { en: 'QQ vs AK', zh: 'QQ vs AK', hant: 'QQ vs AK', p: ['QsQh', 'AdKc'] },
+    { en: 'Three-way', zh: '三人底池', hant: '三人底池', p: ['AhKh', '9s9c', 'JdTd'] },
+    { en: 'Flush draw on the flop', zh: '翻牌：超对 vs 同花听牌', hant: '翻牌：超對 vs 同花聽牌', p: ['AcAd', 'KhQh'], b: 'Jh7h6s' },
+    { en: 'Range vs range', zh: '范围对范围', hant: '範圍對範圍', p: [{ r: 'QQ+, AKs' }, { r: 'JJ-99, AQs' }], b: 'Kh7d6c' },
   ],
   omaha: [
-    { en: 'Aces vs a rundown', zh: 'AA 双同花 vs 连张', p: ['AsAhKdQd', 'JcTc9h8h'] },
-    { en: 'AA vs KK', zh: 'AA vs KK', p: ['AsAd7c2h', 'KhKcQsJs'] },
-    { en: 'Three-way', zh: '三人底池', p: ['AsAhKdQd', 'JcTc9h8h', 'KsKc7d6d'] },
-    { en: 'Set vs wrap on the flop', zh: '翻牌：暗三 vs 多张听顺', p: ['9s9dKc2h', 'JhTc7s6d'], b: '9h8c2s' },
+    { en: 'Aces vs a rundown', zh: 'AA 双同花 vs 连张', hant: 'AA 雙同花 vs 連張', p: ['AsAhKdQd', 'JcTc9h8h'] },
+    { en: 'AA vs KK', zh: 'AA vs KK', hant: 'AA vs KK', p: ['AsAd7c2h', 'KhKcQsJs'] },
+    { en: 'Three-way', zh: '三人底池', hant: '三人底池', p: ['AsAhKdQd', 'JcTc9h8h', 'KsKc7d6d'] },
+    { en: 'Set vs wrap on the flop', zh: '翻牌：暗三 vs 多张听顺', hant: '翻牌：暗三 vs 多張聽順', p: ['9s9dKc2h', 'JhTc7s6d'], b: '9h8c2s' },
   ],
 };
 const parseCards = (text = '') => (text.match(/../g) || []).map((t) => RANK_KEYS.indexOf(t[0].toLowerCase()) * 4 + SUIT_KEYS.indexOf(t[1]));
@@ -1169,7 +1233,7 @@ function syncGame() {
   if (elEx) {
     elEx.querySelectorAll('.chip').forEach((b) => b.remove());
     EXAMPLES[S.game].forEach((ex, n) => {
-      const b = el('button', 'chip', ZH ? ex.zh : ex.en);
+      const b = el('button', 'chip', HANT ? ex.hant : ZH ? ex.zh : ex.en);
       b.type = 'button';
       b.dataset.ex = n;
       elEx.append(b);

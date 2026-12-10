@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>德州撲克勝率計算器：也能算短牌、奧馬哈（免費、精確）| HoldemForge</title>
+<meta name="description" content="免費的撲克勝率計算器，支援德州撲克、短牌（6+）和奧馬哈：輸入 2 到 9 位玩家的手牌或範圍（如 QQ+、AKs），可選翻牌、轉牌、河牌，即可算出每手牌的勝率、平局率和權益，在瀏覽器中完成計算。">
+<link rel="canonical" href="https://holdemforge.com/zh-hant/poker-odds-calculator/">
+<link rel="alternate" hreflang="en" href="https://holdemforge.com/poker-odds-calculator/">
+<link rel="alternate" hreflang="zh-Hans" href="https://holdemforge.com/zh/poker-odds-calculator/">
+<link rel="alternate" hreflang="zh-Hant" href="https://holdemforge.com/zh-hant/poker-odds-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://holdemforge.com/poker-odds-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#17100A">
+<link rel="icon" href="/calc/img/favicon.ico" sizes="32x32">
+<link rel="icon" href="/calc/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/calc/img/apple-touch-icon.png">
+<link rel="manifest" href="/calc/manifest-zh-hant.webmanifest">
+<meta name="apple-mobile-web-app-title" content="勝率計算器">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HoldemForge">
+<meta property="og:url" content="https://holdemforge.com/zh-hant/poker-odds-calculator/">
+<meta property="og:title" content="德州撲克勝率計算器：免費、精確">
+<meta property="og:description" content="輸入 2 到 9 位玩家的手牌或範圍和可選的公共牌，算出每手牌的勝率、平局率和權益。手牌已知時逐一計算每一種發牌，結果精確。">
+<meta property="og:image" content="https://holdemforge.com/calc/img/og-zh-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HoldemForge 德州撲克俱樂部平台，手機上的九人牌桌">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="德州撲克勝率計算器：免費、精確">
+<meta name="twitter:description" content="輸入 2 到 9 位玩家的手牌或範圍和可選的公共牌，算出每手牌的勝率、平局率和權益。手牌已知時逐一計算每一種發牌，結果精確。">
+<meta name="twitter:image" content="https://holdemforge.com/calc/img/og-zh-v2.jpg">
+<link rel="preload" href="/calc/fonts/cinzel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/calc/base.css">
+<link rel="stylesheet" href="/calc/calc.css">
+<link rel="modulepreload" href="/calc/holdem-core.js">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://holdemforge.com/#org","name":"HoldemForge","url":"https://holdemforge.com/","logo":"https://holdemforge.com/assets/img/icon-512.png"},
+ {"@type":"WebApplication","@id":"https://holdemforge.com/zh-hant/poker-odds-calculator/#app","name":"撲克勝率計算器","alternateName":"德州撲克勝率計算器","url":"https://holdemforge.com/zh-hant/poker-odds-calculator/","description":"計算 2 到 9 手德州撲克、短牌或奧馬哈手牌（德州和短牌也可用手牌範圍）的勝率、平局率和權益，可加入公共牌和死牌；能窮舉時逐一計算所有發牌。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"需要啟用 JavaScript 的現代瀏覽器","inLanguage":"zh-Hant","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://holdemforge.com/#org"}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/zh-hant/" aria-label="HoldemForge 首頁"><img src="/calc/img/logo-dark-bg.svg" alt="HoldemForge" width="1492" height="238"></a>
+    <nav aria-label="主導覽">
+      <a class="hide-sm" href="/zh-hant/#app">介面</a>
+      <a class="hide-sm" href="/zh-hant/#features">功能</a>
+      <a class="hide-sm" href="/zh-hant/#deployment">部署</a>
+      <a class="hide-sm" href="/zh-hant/poker-odds-calculator/" aria-current="page">勝率計算器</a>
+      <a class="hide-sm" href="/zh-hant/poker-starting-hand-chart/">起手牌勝率表</a>
+      <details class="lang-menu"><summary title="語言"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></svg><span>繁體中文</span></summary><div class="lang-list"><a href="/zh/poker-odds-calculator/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a class="on" aria-current="true" href="/zh-hant/poker-odds-calculator/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/poker-odds-calculator/" hreflang="en" lang="en">English</a></div></details><script src="/calc/lang-menu.js" defer></script>
+      <a class="btn gold" href="/zh-hant/#contact">聯絡我們</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="calc-top">
+  <div class="wrap">
+    <h1 id="calc-h1">德州撲克勝率計算器</h1>
+    <p class="sub">德州撲克、短牌、奧馬哈都能算：輸入 2 到 9 位玩家的手牌，需要的話再加上翻牌、轉牌或河牌，就能看到每手牌贏下、打平的機率，以及能分到多少底池。免費，無需註冊，手牌已知時結果精確。</p>
+
+    <fieldset class="games">
+      <legend>玩法</legend>
+      <label><input type="radio" name="game" value="holdem" checked><span>德州撲克</span></label>
+      <label><input type="radio" name="game" value="short-deck"><span>短牌</span></label>
+      <label><input type="radio" name="game" value="omaha"><span>奧馬哈</span></label>
+    </fieldset>
+    <p class="game-note" id="calc-note" hidden></p>
+
+    <div class="table" id="calc">
+      <noscript><p class="calc-noscript">計算器需要 JavaScript，請先在瀏覽器中啟用。</p></noscript>
+      <div class="felt-row">
+        <div class="felt-group">
+          <p class="glabel">公共牌</p>
+          <div class="board" id="calc-board"></div>
+        </div>
+        <div class="felt-group">
+          <p class="glabel">死牌 <span>可選</span></p>
+          <div class="dead" id="calc-dead"></div>
+        </div>
+      </div>
+      <div class="seats" id="calc-seats"></div>
+      <div class="controls">
+        <div class="go">
+          <button type="button" class="btn gold" id="calc-go">計算</button>
+          <button type="button" class="btn line" id="calc-clear">清空</button>
+        </div>
+        <p class="calc-status" id="calc-status" role="status"></p>
+        <div class="examples" id="calc-ex" role="group" aria-labelledby="ex-label">
+          <span id="ex-label">載入範例</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="install" id="calc-install" hidden>
+      <p><b>像 App 一樣用。</b><span id="calc-install-text">安裝到手機或電腦上：開啟是全螢幕的，斷網也能用。</span></p>
+      <button type="button" class="btn line" id="calc-install-btn" hidden>安裝</button>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>計算原理</h2>
+    <div class="how">
+      <div class="how-text">
+        <p>給每位玩家選兩張手牌，需要的話再選出已經發出的公共牌，然後點「計算」。計算器會把剩下的公共牌所有可能的發法逐一發出來，在每一種牌面下找出每位玩家最好的五張牌，統計誰贏。</p>
+        <p>可能的發法足夠少時，逐一窮舉，結果就是精確值。所有玩家的手牌都已知時，發法最多的情況是兩人、翻牌前，共 1,712,304 種，所以手牌都已知時，結果都是精確值。只有發法超過兩百萬種時，holdem-core 才改用蒙特卡洛估算：隨機發 20 萬次牌面，結果與精確值一般相差不超過約 0.2 個百分點。</p>
+        <p><b>短牌</b>（也叫 6+ 德州）用 36 張牌，去掉了 2 到 5。同花大於葫蘆，順子仍然大於三條；A 也可以當小牌，A-6-7-8-9 是最小的順子。兩人翻牌前共 201,376 種發法，所以短牌手牌已知時，結果都是精確值。</p>
+        <p><b>奧馬哈</b>每人 4 張手牌，必須正好用其中 2 張，加上公共牌裡正好 3 張，所以手裡 4 張紅心、公共牌 1 張紅心並不算同花。兩人翻牌前共 1,086,008 種發法，仍在兩百萬以內，所以奧馬哈的結果也是精確值。</p>
+        <p>德州和短牌裡，玩家也可以用範圍：點座位上的「範圍」，輸入通用寫法——QQ+、AKs、ATs+、99-66、T9s-65s，具體的一手牌如 AsKs，或 random 表示任意兩張。和公共牌、死牌或其他玩家撞牌的組合會被去掉，剩下的每種組合機會相同。組合足夠少時仍然逐一窮舉，結果精確；否則隨機發 20 萬次手牌和公共牌來估算，牌桌下方的說明會寫明用的是哪一種。</p>
+      </div>
+      <dl class="terms">
+        <div><dt>權益</dt><dd>這手牌平均能分到的底池份額：獨自贏下的部分，加上每次平分底池時自己的那一份。所有玩家的權益加起來是 100%。</dd></div>
+        <div><dt>勝率</dt><dd>獨自贏下整個底池的機率。</dd></div>
+        <div><dt>平局率</dt><dd>與一位或多位玩家平分底池的機率。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>常見問題</h2>
+    <div class="faq">
+      <div><h3>結果準確嗎？</h3><p>手牌都已知時準確：每一種可能的發牌都算到了，沒有抽樣誤差，同樣的牌算兩次，結果完全一樣。用範圍時，組合不多也會逐一窮舉；組合太多時改用蒙特卡洛估算，牌桌下方的說明會寫明，並給出隨機發牌的次數。</p></div>
+      <div><h3>死牌是什麼？</h3><p>已知不在牌堆裡的牌，比如棄牌的玩家亮出來的牌。它們不會再出現在公共牌裡，因此可能改變結果。沒有死牌就留空。</p></div>
+      <div><h3>能和隨機手牌或一個範圍對算嗎？</h3><p>德州和短牌可以。點玩家座位上的「範圍」，輸入如 QQ+, AKs，或 random 表示任意兩張。輸入框下方會顯示這個範圍包含多少種兩張牌的組合。短牌裡的 random 是 36 張牌中的任意兩張。</p></div>
+      <div><h3>支援哪些玩法？</h3><p>德州撲克、短牌（6+ 德州：同花大於葫蘆，順子大於三條），以及奧馬哈（只比大牌，底池限注、無限注都適用）。在頁面上方選擇玩法；網址會記住你的選擇，可以收藏或分享。暫不支援奧馬哈高低牌，奧馬哈也不能用範圍。</p></div>
+      <div><h3>我輸入的牌會上傳到伺服器嗎？</h3><p>不會。計算在你的瀏覽器裡、你自己的裝置上完成，選的牌不會離開你的裝置，也不需要註冊。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="holdem-core">
+  <div class="wrap">
+    <p class="kicker">開源 · MIT 許可</p>
+    <h2>由 <span class="nobr">holdem-core</span> 驅動</h2>
+    <div class="engine">
+      <div>
+        <p class="lead"><a href="https://github.com/HoldemForge/holdem-core" rel="noopener"><b>holdem-core</b></a> 是我們自研並開源的撲克演算法庫。單核每秒判斷 2000 多萬手七張牌，比常見的 JavaScript 開源庫更快；1.3 億種七張牌組合全部窮舉驗證，勝率結果與獨立實現逐手一致。整個庫 41 KB，直接在瀏覽器裡執行。</p>
+        <div class="ways"><a class="btn line" href="https://github.com/HoldemForge/holdem-core" rel="noopener">在 GitHub 檢視 holdem-core</a> <a class="btn line" href="https://www.npmjs.com/package/holdem-core" rel="noopener">在 npm 檢視 holdem-core</a></div>
+      </div>
+<pre class="code" aria-label="程式碼範例" lang="en"><code><span class="c">// npm install holdem-core</span>
+import { calculateEquity,
+  calculateRangeEquity, parseCards }
+  from 'holdem-core';
+
+calculateEquity([
+  parseCards('As Ah'),
+  parseCards('Kd Kc'),
+]).players[0].equity;
+<span class="c">// → 0.8126 (exact)</span>
+
+calculateRangeEquity(
+  ['QQ+, AKs', 'JJ-99, AQs'],
+  { board: parseCards('Kh 7d 2c') },
+).players[0].equity;
+<span class="c">// → 0.9284 (exact)</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="platform" class="more">
+  <div class="wrap">
+    <p class="kicker">這個計算器的出品方</p>
+    <h2>想開自己的撲克俱樂部？</h2>
+    <p>HoldemForge 是一套可以自己部署的撲克俱樂部平台，完整原始碼：德州撲克、短牌、奧馬哈多人牌桌，私人俱樂部和管理後台，一個腳本裝到你自己的伺服器上，用你自己的品牌。</p>
+    <div class="ways"><a class="btn gold" href="/zh-hant/">瞭解 HoldemForge 平台</a> <a class="btn line" href="/zh-hant/poker-club-app/">自建俱樂部怎麼做</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="/calc/img/mark-gold.svg" alt="" width="40" height="28">
+    <p>HoldemForge 是一家獨立的撲克軟體工作室。© 2026 HoldemForge</p>
+    <div class="links">
+      <a href="https://github.com/HoldemForge" rel="noopener">GitHub</a>
+      <a href="/zh-hant/poker-odds-calculator/" aria-current="page">勝率計算器</a>
+      <a href="/zh-hant/poker-starting-hand-chart/">起手牌勝率表</a>
+      <a href="/zh/poker-odds-calculator/" hreflang="zh-Hans" lang="zh-Hans">简体</a>
+      <a href="/poker-odds-calculator/" hreflang="en" lang="en">English</a>
+    </div>
+  </div>
+</footer>
+
+<dialog class="picker" id="picker" aria-labelledby="picker-title" aria-describedby="picker-sub">
+  <div class="picker-in">
+    <div class="picker-head">
+      <div class="picker-titles"><h2 id="picker-title">選擇一張牌</h2><p id="picker-sub"></p></div>
+      <div class="picker-mini" id="picker-mini" aria-hidden="true"></div>
+      <button type="button" class="picker-x" id="picker-x" aria-label="關閉"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+    <div class="deck" id="picker-deck" role="group" aria-label="牌堆"></div>
+    <p class="picker-note" id="picker-note" role="status"></p>
+    <div class="picker-foot">
+      <p class="picker-hint">鍵盤：方向鍵加 Enter；也可以直接輸入，比如先按 A 再按 S，選黑桃 A。</p>
+      <button type="button" class="btn line" id="picker-remove">移除這張牌</button>
+      <button type="button" class="btn gold" id="picker-done">完成</button>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="/calc/calc.js"></script>
+</body>
+</html>

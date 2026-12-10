@@ -1,6 +1,7 @@
 // Builds the static site into dist/, laid out exactly as it is served:
 //   dist/poker-odds-calculator/index.html + sw.js      English page and its service worker
-//   dist/zh/poker-odds-calculator/index.html + sw.js   Chinese page and its service worker
+//   dist/zh/poker-odds-calculator/index.html + sw.js   Simplified Chinese page and its service worker
+//   dist/zh-hant/poker-odds-calculator/index.html + sw.js   Traditional Chinese page and its service worker
 //   dist/{,zh/,zh-hant/}poker-starting-hand-chart/…    the starting hand chart in three languages, each with its sw.js
 //   dist/calc/…                                        scripts, styles, fonts, images, manifests and holdem-core itself
 // No bundler: src/ is copied as is, and holdem-core's ES module build is copied from node_modules
@@ -42,6 +43,7 @@ const calcOnly = (u) => /^\/calc\/(calc\.js|worker\.js|hand-order\.js|holdem-cor
 const pages = [
   ['/poker-odds-calculator/', shared.filter((u) => !chartOnly(u)).concat('/calc/manifest-en.webmanifest')],
   ['/zh/poker-odds-calculator/', shared.filter((u) => !chartOnly(u)).concat('/calc/manifest-zh.webmanifest')],
+  ['/zh-hant/poker-odds-calculator/', shared.filter((u) => !chartOnly(u)).concat('/calc/manifest-zh-hant.webmanifest')],
   ...['/poker-starting-hand-chart/', '/zh/poker-starting-hand-chart/', '/zh-hant/poker-starting-hand-chart/'].map((p) => [p, shared.filter((u) => !calcOnly(u))]),
 ];
 const sw = readFileSync(join(src, 'sw.js'), 'utf8');

@@ -18,7 +18,7 @@
 - **可安装、断网能用**：带 Web App 清单和 Service Worker，添加到主屏幕或桌面后，打开是全屏的，没有网络也照样能算。
 - **方便分享**：网址会记住玩法，如 `?game=short-deck`、`?game=omaha`。
 - **支持键盘**：选牌框里用方向键和回车，也可以直接输入，比如先按 A 再按 S，选黑桃 A。
-- **中英文**两个页面。
+- **英文、简体中文、繁体中文**三个页面。
 - **体积小**：不用框架、不用打包工具，唯一的依赖是 [holdem-core](https://github.com/HoldemForge/holdem-core)，它本身零依赖。
 
 ## 计算原理
@@ -45,7 +45,8 @@ npm run dev        # 构建到 dist/，并在 http://localhost:8080/ 打开
 | 路径 | 内容 |
 |---|---|
 | `src/poker-odds-calculator/index.html` | 英文页 |
-| `src/zh/poker-odds-calculator/index.html` | 中文页 |
+| `src/zh/poker-odds-calculator/index.html` | 简体中文页 |
+| `src/zh-hant/poker-odds-calculator/index.html` | 繁体中文页（`calc.js` 里的繁体文字要和简体同步改） |
 | `src/calc/calc.js` | 计算器本体：玩法切换、选牌、范围、校验、结果、安装提示 |
 | `src/calc/worker.js` | 运行 holdem-core 的 Web Worker |
 | `src/calc/calc.css`、`src/calc/base.css` | 样式（`base.css` 是 HoldemForge 的通用外观） |

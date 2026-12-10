@@ -18,7 +18,7 @@
 - **Installable and offline.** A web app manifest and a service worker: add it to your home screen or desktop, and it opens full screen and keeps working without a connection.
 - **Shareable.** The address keeps the game: `?game=short-deck` or `?game=omaha`.
 - **Keyboard friendly.** Arrow keys and Enter in the card picker, or type a card: A then S for the ace of spades.
-- **English and Chinese** pages.
+- **English, Simplified Chinese and Traditional Chinese** pages.
 - **Small.** No framework and no bundler; the only dependency is [holdem-core](https://github.com/HoldemForge/holdem-core), which has none.
 
 ## How it works
@@ -45,7 +45,8 @@ npm run dev        # build into dist/ and serve it on http://localhost:8080/
 | Path | What it is |
 |---|---|
 | `src/poker-odds-calculator/index.html` | English page |
-| `src/zh/poker-odds-calculator/index.html` | Chinese page |
+| `src/zh/poker-odds-calculator/index.html` | Simplified Chinese page |
+| `src/zh-hant/poker-odds-calculator/index.html` | Traditional Chinese page (its strings in `calc.js` are kept in step with the Simplified ones) |
 | `src/calc/calc.js` | The calculator: game switch, card picker, ranges, validation, results, install prompt |
 | `src/calc/worker.js` | Web Worker that runs holdem-core |
 | `src/calc/calc.css`, `src/calc/base.css` | Styles (`base.css` is the shared HoldemForge look) |
