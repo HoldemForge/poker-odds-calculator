@@ -49,7 +49,7 @@ const T = ZH
       needCards: (ns) => `请给玩家 ${ns.join('、')} 选满${hole() === 4 ? '四' : '两'}张手牌。`,
       boardCount: (n) => `公共牌只能是 0、3、4 或 5 张，现在是 ${n} 张：请补齐翻牌，或移除这些公共牌。`,
       failed: '这次计算没有完成，请再试一次。',
-      exactTag: '精确', mcTag: '估算',
+      exactTag: '精确', mcTag: '估算', by: ['由 ', ' 计算'],
       exact: (n) => `已逐一计算全部 ${n} 种可能的发牌，{t}。`,
       complete: '公共牌已发完，结果是确定的。',
       mc: (n) => `蒙特卡洛模拟：随机发牌 ${n} 次，{t}。`,
@@ -103,8 +103,8 @@ const T = ZH
       },
       boardCount: (n) => `A board has 0, 3, 4 or 5 cards, and this one has ${n}. Add the rest of the flop, or remove ${n === 1 ? 'that card' : 'those cards'}.`,
       failed: 'The calculation didn’t finish. Please try again.',
-      exactTag: 'Exact', mcTag: 'Estimate',
-      exact: (n) => `All ${n} possible runouts checked in {t}.`,
+      exactTag: 'Exact', mcTag: 'Estimate', by: ['computed by ', ''],
+      exact: (n) => `Every one of the ${n} possible runouts checked in {t}.`,
       complete: 'The board is complete, so the result is certain.',
       mc: (n) => `Monte Carlo: ${n} random runouts in {t}.`,
       exactR: (n) => `All ${n} combinations of hands and runouts checked in {t}.`,
@@ -550,6 +550,12 @@ function calculate() {
       elStatus.className = 'calc-status ok';
       elStatus.replaceChildren(el('span', 'tag', r.exact ? T.exactTag : T.mcTag), document.createTextNode(' ' + before));
       if (text.includes('{t}')) elStatus.append(el('span', 'nobr', T.secs(res.ms)), document.createTextNode(after)); // keep "0.08 s" on one line
+      // Credit the engine at the end of the line: "… 0.09 s · computed by holdem-core" (the closing full stop gives way to it).
+      const last = elStatus.lastChild;
+      if (last && last.nodeType === 3) last.textContent = last.textContent.replace(/[。.]\s*$/, '');
+      const lib = el('a', '', 'holdem-core');
+      lib.href = '#holdem-core';
+      elStatus.append(document.createTextNode(' · ' + T.by[0]), lib, document.createTextNode(T.by[1]));
     })
     .catch((err) => {
       if (id !== job) return;

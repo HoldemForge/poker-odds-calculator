@@ -274,3 +274,4 @@ footer a[aria-current="page"]{color:var(--bone)}
   .picker[open]{animation:none}
   .spin{animation:none;border-color:rgba(26,16,6,.55)}
 }
+.calc-status a{color:var(--gold-hi)}
