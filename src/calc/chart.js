@@ -122,7 +122,8 @@ function derive() {
 
 // Diverging around the fair share 1/N: red above it (stronger the redder), blue below, grey at the fair share.
 // Red and blue stay apart for red-green colour blindness; each side is scaled to its own extreme at this table size.
-const MID = [74, 72, 70], RED = [214, 58, 50], BLUE = [42, 94, 170];
+// RED is dark enough for the light cell text to keep a 4.5:1 contrast at the strongest hands.
+const MID = [74, 72, 70], RED = [192, 44, 38], BLUE = [42, 94, 170];
 function shade(v, lo, hi, fair) {
   const up = v >= fair;
   const x = up ? Math.pow((v - fair) / (hi - fair || 1), 0.7) : Math.pow((fair - v) / (fair - lo || 1), 0.85);

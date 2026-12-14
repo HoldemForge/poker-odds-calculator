@@ -7,10 +7,12 @@
 // No bundler: src/ is copied as is, and holdem-core's ES module build is copied from node_modules
 // (the exact version in package-lock.json), with a banner and without the source-map comment.
 // Each sw.js is src/sw.js with its page, the files to keep offline, and a version hash of all of them.
+// The three chart pages get their default view written in at build time (scripts/prerender-chart.mjs).
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { prerenderChart } from './prerender-chart.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'src');
@@ -29,6 +31,13 @@ cpSync(src, out, { recursive: true, filter: (p) => !p.endsWith('.DS_Store') && p
 
 const core = readFileSync(join(root, 'node_modules/holdem-core/dist/index.js'), 'utf8').replace(/\n\/\/# sourceMappingURL=.*\s*$/, '\n');
 writeFileSync(join(out, 'calc/holdem-core.js'), `/*! holdem-core ${corePkg.version} | MIT | https://github.com/HoldemForge/holdem-core */\n${core}`);
+
+// The chart pages ship with their default view already drawn (see prerender-chart.mjs). Before the offline hashes,
+// since it changes the pages.
+for (const page of ['poker-starting-hand-chart', 'zh/poker-starting-hand-chart', 'zh-hant/poker-starting-hand-chart']) {
+  const file = join(out, page, 'index.html');
+  writeFileSync(file, await prerenderChart(readFileSync(file, 'utf8'), join(out, 'calc/chart.js')));
+}
 
 // Files a page needs to work offline: under calc/, minus share images, licences and manifests, and minus the
 // other tool's own files (the calculator does not need the chart's data, and the chart needs no evaluator).
