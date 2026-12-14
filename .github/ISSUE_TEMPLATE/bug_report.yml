@@ -1,0 +1,46 @@
+name: Bug report
+description: Something is wrong or does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please check the [open issues](https://github.com/HoldemForge/poker-odds-calculator/issues) first.
+        > English or Chinese (简体 / 繁體) are both fine. 中文也可以。
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      description: Copy it from the address bar; it includes the game, e.g. `?game=omaha`.
+      placeholder: "https://holdemforge.com/poker-odds-calculator/?game=omaha"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: The cards, board and players you entered, and what you clicked.
+      placeholder: |
+        1. Player 1: As Ah, player 2: Kd Kc
+        2. Board: Kh 7d 2c
+        3. Calculate
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What you got
+      description: A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser and device
+      placeholder: "Safari on iPhone 15, iOS 19 / Chrome 140 on Windows 11"

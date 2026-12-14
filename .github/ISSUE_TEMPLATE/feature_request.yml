@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest an improvement or something new
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > English or Chinese (简体 / 繁體) are both fine. 中文也可以。
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The problem or use case, in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you tried or considered
