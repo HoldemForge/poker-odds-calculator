@@ -3,6 +3,9 @@
 // script starts. It runs the page's own chart.js against a tiny stand-in for the DOM, so the markup is exactly what
 // the browser would build; chart.js then rebuilds the same content on load and takes over as usual.
 // The stand-in covers only what chart.js touches while drawing; anything else should fail loudly, not silently.
+// The site's Content-Security-Policy blocks style attributes in markup, so the colours chart.js sets inline go to a
+// stylesheet instead (returned as css; build.mjs writes it to calc/chart-prerender.css). Once chart.js runs, its own
+// inline styles (set through the DOM, which the policy allows) take over.
 import { pathToFileURL } from 'node:url';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -42,16 +45,24 @@ class Elem {
   set title(v) { this.attrs.set('title', v); }
   set tabIndex(v) { this.attrs.set('tabindex', String(v)); }
   set hidden(v) { if (v) this.attrs.set('hidden', ''); else this.attrs.delete('hidden'); }
-  get innerHTML() { return this.kids.map((k) => k.html()).join(''); }
-  html() {
-    const a = [...this.attrs].map(([k, v]) => (v === '' && k === 'hidden' ? ' hidden' : ` ${k}="${escAttr(v)}"`)).join('');
-    return `<${this.tag}${a}>${this.innerHTML}</${this.tag}>`;
+  inner(rules) { return this.kids.map((k) => k.html(rules)).join(''); }
+  html(rules) {
+    const style = this.attrs.get('style');
+    if (style) {
+      const cls = this.className.split(' ');
+      if (cls.includes('ch-cell')) rules.push(`.ch-cell[data-i="${this.attrs.get('data-i')}"]{${style}}`);
+      else if (cls.includes('ramp')) rules.push(`.ch-legend .ramp{${style}}`);
+      else throw new Error(`prerender-chart: unexpected inline style on <${this.tag} class="${this.className}">`);
+    }
+    const a = [...this.attrs].filter(([k]) => k !== 'style').map(([k, v]) => (v === '' && k === 'hidden' ? ' hidden' : ` ${k}="${escAttr(v)}"`)).join('');
+    return `<${this.tag}${a}>${this.inner(rules)}</${this.tag}>`;
   }
 }
 
 let run = 0;
 
-// html: a chart page; chartJs: path to its chart.js (chart-data.js next to it). Returns the page with the view filled in.
+// html: a chart page; chartJs: path to its chart.js (chart-data.js next to it).
+// Returns { html: the page with the view filled in, css: the colours of that view }.
 export async function prerenderChart(html, chartJs) {
   const lang = html.match(/<html[^>]*\slang="([^"]+)"/)[1];
   const path = html.match(/<link rel="canonical" href="https:\/\/[^/]+([^"]+)"/)[1];
@@ -81,12 +92,13 @@ export async function prerenderChart(html, chartJs) {
     }
   }
   const grid = nodes['ch-grid'];
+  const rules = [];
   const fill = (re, open, inner) => {
     if (!re.test(html)) throw new Error(`prerender-chart: ${re} not found in ${path}`);
     html = html.replace(re, (m) => open(m) + inner + m.slice(m.lastIndexOf('</')));
   };
-  fill(/<div class="ch-grid" id="ch-grid"[^>]*><\/div>/, (m) => m.slice(0, m.indexOf('>')).replace('class="ch-grid"', `class="${grid.className}"`) + ` aria-rowcount="${grid.getAttribute('aria-rowcount')}">`, grid.innerHTML);
-  fill(/<div class="ch-legend" id="ch-legend"><\/div>/, (m) => m.slice(0, m.indexOf('>') + 1), nodes['ch-legend'].innerHTML);
-  fill(/<aside class="ch-panel" id="ch-panel"[^>]*><\/aside>/, (m) => m.slice(0, m.indexOf('>') + 1), nodes['ch-panel'].innerHTML);
-  return html;
+  fill(/<div class="ch-grid" id="ch-grid"[^>]*><\/div>/, (m) => m.slice(0, m.indexOf('>')).replace('class="ch-grid"', `class="${grid.className}"`) + ` aria-rowcount="${grid.getAttribute('aria-rowcount')}">`, grid.inner(rules));
+  fill(/<div class="ch-legend" id="ch-legend"><\/div>/, (m) => m.slice(0, m.indexOf('>') + 1), nodes['ch-legend'].inner(rules));
+  fill(/<aside class="ch-panel" id="ch-panel"[^>]*><\/aside>/, (m) => m.slice(0, m.indexOf('>') + 1), nodes['ch-panel'].inner(rules));
+  return { html, css: rules.join('\n') + '\n' };
 }
