@@ -1,6 +1,6 @@
 # Creates the GitHub release for every vX.Y.Z tag that does not have one yet.
 # Notes come from CHANGELOG.md (with the Simplified and Traditional Chinese changelogs folded in);
-# see scripts/release-notes.mjs. Existing releases are never touched, so running it again is safe.
+# see scripts/release-notes.mjs. Published releases are never touched, so running it again is safe.
 name: GitHub release
 
 on:
@@ -37,9 +37,14 @@ jobs:
           set -euo pipefail
           latest="$(git tag --list 'v*.*.*' --sort=version:refname | tail -n 1)"
           for tag in $(git tag --list 'v*.*.*' --sort=version:refname); do
-            if gh release view "$tag" > /dev/null 2>&1; then
-              echo "$tag: release exists"
-              continue
+            if draft="$(gh release view "$tag" --json isDraft --jq .isDraft 2> /dev/null)"; then
+              if [ "$draft" != "true" ]; then
+                echo "$tag: release exists"
+                continue
+              fi
+              # A tag that was deleted and pushed again leaves its old release behind as a draft: replace it.
+              gh release delete "$tag" --yes
+              echo "$tag: replaced the draft left by an earlier tag"
             fi
             node scripts/release-notes.mjs "$tag" > "$RUNNER_TEMP/notes.md"
             is_latest=false
