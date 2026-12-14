@@ -117,7 +117,8 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
 footer img{height:28px;width:auto;display:block}
 footer p{margin:0}
-footer .links{margin-left:auto;display:flex;gap:20px}
+footer .links{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px 20px}
+footer .links a{white-space:nowrap}
 footer a{color:var(--muted)}
 
 @media (max-width:900px){
