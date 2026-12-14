@@ -1,0 +1,51 @@
+# Creates the GitHub release for every vX.Y.Z tag that does not have one yet.
+# Notes come from CHANGELOG.md (with the Simplified and Traditional Chinese changelogs folded in);
+# see scripts/release-notes.mjs. Existing releases are never touched, so running it again is safe.
+name: GitHub release
+
+on:
+  push:
+    tags: ['v*.*.*']
+    branches: [main]
+    paths: ['CHANGELOG*.md', 'scripts/release-notes.mjs', '.github/workflows/github-release.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Create missing releases
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Create a release for each tag without one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          latest="$(git tag --list 'v*.*.*' --sort=version:refname | tail -n 1)"
+          for tag in $(git tag --list 'v*.*.*' --sort=version:refname); do
+            if gh release view "$tag" > /dev/null 2>&1; then
+              echo "$tag: release exists"
+              continue
+            fi
+            node scripts/release-notes.mjs "$tag" > "$RUNNER_TEMP/notes.md"
+            is_latest=false
+            [ "$tag" = "$latest" ] && is_latest=true
+            gh release create "$tag" --verify-tag --latest="$is_latest" \
+              --title "$(node scripts/release-notes.mjs "$tag" --title)" \
+              --notes-file "$RUNNER_TEMP/notes.md"
+            echo "$tag: release created"
+          done
