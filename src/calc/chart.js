@@ -13,7 +13,7 @@ const T = {
   en: {
     atN: (n) => `at ${n} players`,
     rankOf: (r, t) => `#${r} of ${t}`,
-    top: (p) => `top ${p}%`,
+    top: (p) => `top\u00a0${p}%`,
     win: 'Win', split: 'Split', margin: (m) => `margin ±${m}`,
     deals: (d) => `${d.toLocaleString('en-US')} deals`,
     curve: 'Equity by number of players',
@@ -32,7 +32,7 @@ const T = {
   zh: {
     atN: (n) => `${n} 人桌胜率`,
     rankOf: (r, t) => `第 ${r} / ${t}`,
-    top: (p) => `前 ${p}%`,
+    top: (p) => `前\u00a0${p}%`,
     win: '赢', split: '平分', margin: (m) => `误差 ±${m}`,
     deals: (d) => `模拟 ${(d / 1e4).toFixed(1)} 万局`,
     curve: '人数越多，胜率越低（2～9 人）',
@@ -51,7 +51,7 @@ const T = {
   hant: {
     atN: (n) => `${n} 人桌勝率`,
     rankOf: (r, t) => `第 ${r} / ${t}`,
-    top: (p) => `前 ${p}%`,
+    top: (p) => `前\u00a0${p}%`,
     win: '贏', split: '平分', margin: (m) => `誤差 ±${m}`,
     deals: (d) => `模擬 ${(d / 1e4).toFixed(1)} 萬局`,
     curve: '人數越多，勝率越低（2～9 人）',
