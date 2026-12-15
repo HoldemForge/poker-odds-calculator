@@ -6,11 +6,14 @@
 
 [English](README.md) · [繁體中文](README.zh-Hant.md)
 
-<img src="docs/screenshot-short-deck-zh.png" alt="手机上的短牌胜率：AA 对 KK" width="320">
+<a href="https://holdemforge.com/zh/poker-odds-calculator/"><img src="docs/odds-calculator.gif" alt="胜率计算器：翻牌前 AA 对 KK，翻牌发出一张 K 后胜率反转" width="720"></a>
 
 ## 功能
 
 - **三种玩法**：德州扑克；短牌（36 张牌，同花大于葫芦，A-6-7-8-9 是最小的顺子）；奥马哈（每人 4 张手牌，必须正好用其中 2 张，加上公共牌里的 3 张）。
+
+  <img src="docs/screenshot-short-deck-zh.png" alt="手机上的短牌胜率：AA 对 KK" width="320">
+
 - **2 到 9 位玩家**，可加翻牌、转牌、河牌和死牌。
 - **结果精确**：手牌已知时逐一计算所有可能的发牌。两人翻牌前，德州共 1,712,304 种，短牌 201,376 种，奥马哈 1,086,008 种。只有超过两百万种时才改用蒙特卡洛估算，页面上会写明。
 - **手牌范围**（德州和短牌）：在 13×13 的手牌矩阵里点选或按住拖动（短牌是 9×9），也可以按强弱一键选「前 X%」的起手牌；会打字的也能直接输入 `QQ+`、`AKs`、`ATs+`、`99-66`、`T9s-65s`、具体的一手牌如 `AsKs`，以及 `random`。矩阵和输入框互相同步。
