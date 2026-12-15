@@ -1347,8 +1347,45 @@ if (elInstall && !installed()) {
   });
 }
 
+// A link can open the calculator with hands already in: ?hands=AsKs,QhQd (2 to 9 players), optionally &board=7d2c9h.
+// Anything that does not make a valid deal for the current game is ignored. The parameters are then removed from the
+// address, so later edits do not leave a link to the old hands.
+function loadFromUrl() {
+  let u;
+  try {
+    u = new URL(location.href);
+  } catch {
+    return false;
+  }
+  const hands = u.searchParams.get('hands');
+  if (!hands) return false;
+  const board = u.searchParams.get('board') || '';
+  u.searchParams.delete('hands');
+  u.searchParams.delete('board');
+  try {
+    history.replaceState(history.state, '', u);
+  } catch {}
+  const valid = (t) => /^([2-9tjqkaTJQKA][cdhs])+$/.test(t);
+  const parts = hands.split(',').map((t) => t.trim());
+  if (parts.length < 2 || parts.length > MAX_PLAYERS || !parts.every(valid) || (board && !valid(board))) return false;
+  const players = parts.map((t) => parseCards(t));
+  const cards = parseCards(board);
+  const all = [...players.flat(), ...cards];
+  if (players.some((p) => p.length !== hole()) || cards.length > 5 || cards.length === 1 || cards.length === 2) return false;
+  if (new Set(all).size !== all.length || !all.every(inDeck)) return false;
+  S.players = players;
+  S.modes = players.map(() => 'cards');
+  S.ranges = players.map(() => '');
+  S.board = [null, null, null, null, null];
+  cards.forEach((c, j) => (S.board[j] = c));
+  S.dead = [];
+  return true;
+}
+
 root.classList.add('ready');
+const fromUrl = loadFromUrl();
 syncGame();
 status(T.idle());
 render();
 getWorker(); // start loading the worker now, so the first calculation is quick
+if (fromUrl) calculate();

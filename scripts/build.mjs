@@ -3,6 +3,7 @@
 //   dist/zh/poker-odds-calculator/index.html + sw.js   Simplified Chinese page and its service worker
 //   dist/zh-hant/poker-odds-calculator/index.html + sw.js   Traditional Chinese page and its service worker
 //   dist/{,zh/,zh-hant/}poker-starting-hand-chart/…    the starting hand chart in three languages, each with its sw.js
+//   dist/{,zh/,zh-hant/}preflop-odds/…               preflop matchup pages from data/matchups.json (scripts/build-matchups.mjs)
 //   dist/calc/…                                        scripts, styles, fonts, images, manifests and holdem-core itself
 // No bundler: src/ is copied as is, and holdem-core's ES module build is copied from node_modules
 // (the exact version in package-lock.json), with a banner and without the source-map comment.
@@ -13,6 +14,7 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } f
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prerenderChart } from './prerender-chart.mjs';
+import { buildMatchups } from './build-matchups.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'src');
@@ -31,6 +33,9 @@ cpSync(src, out, { recursive: true, filter: (p) => !p.endsWith('.DS_Store') && p
 
 const core = readFileSync(join(root, 'node_modules/holdem-core/dist/index.js'), 'utf8').replace(/\n\/\/# sourceMappingURL=.*\s*$/, '\n');
 writeFileSync(join(out, 'calc/holdem-core.js'), `/*! holdem-core ${corePkg.version} | MIT | https://github.com/HoldemForge/holdem-core */\n${core}`);
+
+// The preflop matchup pages (/preflop-odds/), generated from data/matchups.json. No service worker: they are plain pages.
+buildMatchups(out);
 
 // The chart pages ship with their default view already drawn (see prerender-chart.mjs). Before the offline hashes,
 // since it changes the pages.

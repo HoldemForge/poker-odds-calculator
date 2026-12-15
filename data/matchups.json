@@ -1,0 +1,2120 @@
+{
+ "engine": "holdem-core",
+ "boards": 1712304,
+ "matchups": [
+  {
+   "slug": "aa-vs-kk",
+   "h1": "AA",
+   "h2": "KK",
+   "kind": "pairs",
+   "rows": [
+    {
+     "cards1": "AsAh",
+     "cards2": "KsKh",
+     "win1": 0.823648,
+     "win2": 0.170916,
+     "tie": 0.005436,
+     "flop": {
+      "ahead1": 0.887951,
+      "ahead2": 0.112049,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.857241,
+      "ahead2": 0.142759,
+      "even": 0
+     },
+     "combos": 6
+    },
+    {
+     "cards1": "AsAh",
+     "cards2": "KsKd",
+     "win1": 0.817147,
+     "win2": 0.178226,
+     "tie": 0.004627,
+     "flop": {
+      "ahead1": 0.88772,
+      "ahead2": 0.11228,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.855556,
+      "ahead2": 0.144444,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsAh",
+     "cards2": "KdKc",
+     "win1": 0.810646,
+     "win2": 0.185536,
+     "tie": 0.003818,
+     "flop": {
+      "ahead1": 0.887488,
+      "ahead2": 0.112512,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.85387,
+      "ahead2": 0.14613,
+      "even": 0
+     },
+     "combos": 6
+    }
+   ]
+  },
+  {
+   "slug": "aa-vs-qq",
+   "h1": "AA",
+   "h2": "QQ",
+   "kind": "pairs",
+   "rows": [
+    {
+     "cards1": "AsAh",
+     "cards2": "QsQh",
+     "win1": 0.819717,
+     "win2": 0.175131,
+     "tie": 0.005152,
+     "flop": {
+      "ahead1": 0.887951,
+      "ahead2": 0.112049,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.855967,
+      "ahead2": 0.144033,
+      "even": 0
+     },
+     "combos": 6
+    },
+    {
+     "cards1": "AsAh",
+     "cards2": "QsQd",
+     "win1": 0.813298,
+     "win2": 0.182357,
+     "tie": 0.004344,
+     "flop": {
+      "ahead1": 0.887546,
+      "ahead2": 0.112454,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.854291,
+      "ahead2": 0.145709,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsAh",
+     "cards2": "QdQc",
+     "win1": 0.80688,
+     "win2": 0.189583,
+     "tie": 0.003537,
+     "flop": {
+      "ahead1": 0.887142,
+      "ahead2": 0.112858,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.852616,
+      "ahead2": 0.147384,
+      "even": 0
+     },
+     "combos": 6
+    }
+   ]
+  },
+  {
+   "slug": "kk-vs-qq",
+   "h1": "KK",
+   "h2": "QQ",
+   "kind": "pairs",
+   "rows": [
+    {
+     "cards1": "KsKh",
+     "cards2": "QsQh",
+     "win1": 0.823523,
+     "win2": 0.171025,
+     "tie": 0.005452,
+     "flop": {
+      "ahead1": 0.887951,
+      "ahead2": 0.112049,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.857282,
+      "ahead2": 0.142718,
+      "even": 0
+     },
+     "combos": 6
+    },
+    {
+     "cards1": "KsKh",
+     "cards2": "QsQd",
+     "win1": 0.817024,
+     "win2": 0.178328,
+     "tie": 0.004649,
+     "flop": {
+      "ahead1": 0.88772,
+      "ahead2": 0.11228,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.855597,
+      "ahead2": 0.144403,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "KsKh",
+     "cards2": "QdQc",
+     "win1": 0.810524,
+     "win2": 0.185631,
+     "tie": 0.003845,
+     "flop": {
+      "ahead1": 0.887488,
+      "ahead2": 0.112512,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.853911,
+      "ahead2": 0.146089,
+      "even": 0
+     },
+     "combos": 6
+    }
+   ]
+  },
+  {
+   "slug": "qq-vs-jj",
+   "h1": "QQ",
+   "h2": "JJ",
+   "kind": "pairs",
+   "rows": [
+    {
+     "cards1": "QsQh",
+     "cards2": "JsJh",
+     "win1": 0.823978,
+     "win2": 0.170838,
+     "tie": 0.005185,
+     "flop": {
+      "ahead1": 0.887951,
+      "ahead2": 0.112049,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.857323,
+      "ahead2": 0.142677,
+      "even": 0
+     },
+     "combos": 6
+    },
+    {
+     "cards1": "QsQh",
+     "cards2": "JsJd",
+     "win1": 0.817471,
+     "win2": 0.178141,
+     "tie": 0.004388,
+     "flop": {
+      "ahead1": 0.88772,
+      "ahead2": 0.11228,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.855638,
+      "ahead2": 0.144362,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "QsQh",
+     "cards2": "JdJc",
+     "win1": 0.810965,
+     "win2": 0.185445,
+     "tie": 0.00359,
+     "flop": {
+      "ahead1": 0.887488,
+      "ahead2": 0.112512,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.853952,
+      "ahead2": 0.146048,
+      "even": 0
+     },
+     "combos": 6
+    }
+   ]
+  },
+  {
+   "slug": "ak-vs-qq",
+   "h1": "AK",
+   "h2": "QQ",
+   "kind": "race",
+   "rows": [
+    {
+     "cards1": "AsKh",
+     "cards2": "QsQh",
+     "win1": 0.433984,
+     "win2": 0.560994,
+     "tie": 0.005022,
+     "flop": {
+      "ahead1": 0.311633,
+      "ahead2": 0.688367,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.377207,
+      "ahead2": 0.622793,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "QhQd",
+     "win1": 0.430323,
+     "win2": 0.565457,
+     "tie": 0.004221,
+     "flop": {
+      "ahead1": 0.316663,
+      "ahead2": 0.683337,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.37656,
+      "ahead2": 0.62344,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "QsQd",
+     "win1": 0.430304,
+     "win2": 0.565476,
+     "tie": 0.00422,
+     "flop": {
+      "ahead1": 0.316663,
+      "ahead2": 0.683337,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.376555,
+      "ahead2": 0.623445,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "QdQc",
+     "win1": 0.426642,
+     "win2": 0.569939,
+     "tie": 0.003419,
+     "flop": {
+      "ahead1": 0.321693,
+      "ahead2": 0.678307,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.375907,
+      "ahead2": 0.624093,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "QhQd",
+     "win1": 0.460179,
+     "win2": 0.53589,
+     "tie": 0.003932,
+     "flop": {
+      "ahead1": 0.379683,
+      "ahead2": 0.620317,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.399404,
+      "ahead2": 0.600596,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "QsQh",
+     "win1": 0.456457,
+     "win2": 0.538806,
+     "tie": 0.004737,
+     "flop": {
+      "ahead1": 0.376966,
+      "ahead2": 0.623034,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.394285,
+      "ahead2": 0.605715,
+      "even": 0
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "ak-vs-jj",
+   "h1": "AK",
+   "h2": "JJ",
+   "kind": "race",
+   "rows": [
+    {
+     "cards1": "AsKh",
+     "cards2": "JsJh",
+     "win1": 0.43309,
+     "win2": 0.562046,
+     "tie": 0.004864,
+     "flop": {
+      "ahead1": 0.311517,
+      "ahead2": 0.688483,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.377197,
+      "ahead2": 0.622803,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "JhJd",
+     "win1": 0.429469,
+     "win2": 0.566467,
+     "tie": 0.004064,
+     "flop": {
+      "ahead1": 0.316489,
+      "ahead2": 0.683511,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.376555,
+      "ahead2": 0.623445,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "JsJd",
+     "win1": 0.42945,
+     "win2": 0.566486,
+     "tie": 0.004064,
+     "flop": {
+      "ahead1": 0.316489,
+      "ahead2": 0.683511,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.376549,
+      "ahead2": 0.623451,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "JdJc",
+     "win1": 0.425829,
+     "win2": 0.570907,
+     "tie": 0.003263,
+     "flop": {
+      "ahead1": 0.321462,
+      "ahead2": 0.678538,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.375907,
+      "ahead2": 0.624093,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "JhJd",
+     "win1": 0.459392,
+     "win2": 0.536819,
+     "tie": 0.003789,
+     "flop": {
+      "ahead1": 0.379683,
+      "ahead2": 0.620317,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.399404,
+      "ahead2": 0.600596,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "JsJh",
+     "win1": 0.455629,
+     "win2": 0.539753,
+     "tie": 0.004618,
+     "flop": {
+      "ahead1": 0.375752,
+      "ahead2": 0.624075,
+      "even": 0.000173
+     },
+     "turn": {
+      "ahead1": 0.39428,
+      "ahead2": 0.60572,
+      "even": 0
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "ak-vs-tt",
+   "h1": "AK",
+   "h2": "TT",
+   "kind": "race",
+   "rows": [
+    {
+     "cards1": "AsKh",
+     "cards2": "TsTh",
+     "win1": 0.432868,
+     "win2": 0.562426,
+     "tie": 0.004707,
+     "flop": {
+      "ahead1": 0.311401,
+      "ahead2": 0.688599,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.377372,
+      "ahead2": 0.622628,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "ThTd",
+     "win1": 0.429288,
+     "win2": 0.566805,
+     "tie": 0.003908,
+     "flop": {
+      "ahead1": 0.316374,
+      "ahead2": 0.683626,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.376735,
+      "ahead2": 0.623265,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "TsTd",
+     "win1": 0.429269,
+     "win2": 0.566824,
+     "tie": 0.003907,
+     "flop": {
+      "ahead1": 0.316374,
+      "ahead2": 0.683626,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.376729,
+      "ahead2": 0.623271,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "TdTc",
+     "win1": 0.425689,
+     "win2": 0.571203,
+     "tie": 0.003108,
+     "flop": {
+      "ahead1": 0.321346,
+      "ahead2": 0.678654,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.376092,
+      "ahead2": 0.623908,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "ThTd",
+     "win1": 0.459235,
+     "win2": 0.537118,
+     "tie": 0.003647,
+     "flop": {
+      "ahead1": 0.379683,
+      "ahead2": 0.620317,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.399589,
+      "ahead2": 0.600411,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "TsTh",
+     "win1": 0.455432,
+     "win2": 0.540069,
+     "tie": 0.004499,
+     "flop": {
+      "ahead1": 0.374537,
+      "ahead2": 0.625463,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.39446,
+      "ahead2": 0.60554,
+      "even": 0
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "ak-vs-22",
+   "h1": "AK",
+   "h2": "22",
+   "kind": "race",
+   "rows": [
+    {
+     "cards1": "AsKh",
+     "cards2": "2s2h",
+     "win1": 0.474156,
+     "win2": 0.519315,
+     "tie": 0.006529,
+     "flop": {
+      "ahead1": 0.331753,
+      "ahead2": 0.668247,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.390652,
+      "ahead2": 0.607406,
+      "even": 0.001943
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "2s2d",
+     "win1": 0.470436,
+     "win2": 0.523398,
+     "tie": 0.006167,
+     "flop": {
+      "ahead1": 0.330712,
+      "ahead2": 0.669288,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.390004,
+      "ahead2": 0.608053,
+      "even": 0.001943
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "2h2d",
+     "win1": 0.470412,
+     "win2": 0.523417,
+     "tie": 0.006171,
+     "flop": {
+      "ahead1": 0.330712,
+      "ahead2": 0.669288,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.389999,
+      "ahead2": 0.608058,
+      "even": 0.001943
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "2d2c",
+     "win1": 0.466692,
+     "win2": 0.527499,
+     "tie": 0.005809,
+     "flop": {
+      "ahead1": 0.329672,
+      "ahead2": 0.670328,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.389351,
+      "ahead2": 0.608706,
+      "even": 0.001943
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "2h2d",
+     "win1": 0.497696,
+     "win2": 0.496011,
+     "tie": 0.006293,
+     "flop": {
+      "ahead1": 0.402174,
+      "ahead2": 0.597826,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.412725,
+      "ahead2": 0.580476,
+      "even": 0.006799
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "2s2h",
+     "win1": 0.493679,
+     "win2": 0.499631,
+     "tie": 0.006689,
+     "flop": {
+      "ahead1": 0.400439,
+      "ahead2": 0.599561,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.40737,
+      "ahead2": 0.585831,
+      "even": 0.006799
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "aq-vs-jj",
+   "h1": "AQ",
+   "h2": "JJ",
+   "kind": "race",
+   "rows": [
+    {
+     "cards1": "AsQh",
+     "cards2": "JsJh",
+     "win1": 0.432413,
+     "win2": 0.562789,
+     "tie": 0.004798,
+     "flop": {
+      "ahead1": 0.311633,
+      "ahead2": 0.688367,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.376878,
+      "ahead2": 0.623122,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsQh",
+     "cards2": "JhJd",
+     "win1": 0.428791,
+     "win2": 0.567211,
+     "tie": 0.003998,
+     "flop": {
+      "ahead1": 0.316432,
+      "ahead2": 0.683568,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.376236,
+      "ahead2": 0.623764,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsQh",
+     "cards2": "JsJd",
+     "win1": 0.428749,
+     "win2": 0.567249,
+     "tie": 0.004002,
+     "flop": {
+      "ahead1": 0.316432,
+      "ahead2": 0.683568,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.376226,
+      "ahead2": 0.623774,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsQh",
+     "cards2": "JdJc",
+     "win1": 0.425127,
+     "win2": 0.571671,
+     "tie": 0.003202,
+     "flop": {
+      "ahead1": 0.32123,
+      "ahead2": 0.67877,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.375583,
+      "ahead2": 0.624417,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsQs",
+     "cards2": "JhJd",
+     "win1": 0.458558,
+     "win2": 0.537694,
+     "tie": 0.003748,
+     "flop": {
+      "ahead1": 0.378932,
+      "ahead2": 0.621068,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.399044,
+      "ahead2": 0.600956,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsQs",
+     "cards2": "JsJh",
+     "win1": 0.454977,
+     "win2": 0.540461,
+     "tie": 0.004562,
+     "flop": {
+      "ahead1": 0.375809,
+      "ahead2": 0.624191,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.393966,
+      "ahead2": 0.606034,
+      "even": 0
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "kq-vs-jj",
+   "h1": "KQ",
+   "h2": "JJ",
+   "kind": "race",
+   "rows": [
+    {
+     "cards1": "KsQh",
+     "cards2": "JsJh",
+     "win1": 0.437084,
+     "win2": 0.558004,
+     "tie": 0.004913,
+     "flop": {
+      "ahead1": 0.313136,
+      "ahead2": 0.686286,
+      "even": 0.000578
+     },
+     "turn": {
+      "ahead1": 0.380753,
+      "ahead2": 0.619247,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "KsQh",
+     "cards2": "JhJd",
+     "win1": 0.433307,
+     "win2": 0.562577,
+     "tie": 0.004117,
+     "flop": {
+      "ahead1": 0.318282,
+      "ahead2": 0.681429,
+      "even": 0.000289
+     },
+     "turn": {
+      "ahead1": 0.380075,
+      "ahead2": 0.619925,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "KsQh",
+     "cards2": "JsJd",
+     "win1": 0.433288,
+     "win2": 0.562596,
+     "tie": 0.004116,
+     "flop": {
+      "ahead1": 0.318282,
+      "ahead2": 0.681429,
+      "even": 0.000289
+     },
+     "turn": {
+      "ahead1": 0.38007,
+      "ahead2": 0.61993,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "KsQh",
+     "cards2": "JdJc",
+     "win1": 0.429511,
+     "win2": 0.567169,
+     "tie": 0.00332,
+     "flop": {
+      "ahead1": 0.323427,
+      "ahead2": 0.676573,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.379392,
+      "ahead2": 0.620608,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "KsQs",
+     "cards2": "JhJd",
+     "win1": 0.46275,
+     "win2": 0.533406,
+     "tie": 0.003844,
+     "flop": {
+      "ahead1": 0.381707,
+      "ahead2": 0.618293,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.402636,
+      "ahead2": 0.597364,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "KsQs",
+     "cards2": "JsJh",
+     "win1": 0.459609,
+     "win2": 0.535743,
+     "tie": 0.004648,
+     "flop": {
+      "ahead1": 0.378758,
+      "ahead2": 0.621242,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.397826,
+      "ahead2": 0.602174,
+      "even": 0
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "aa-vs-ak",
+   "h1": "AA",
+   "h2": "AK",
+   "kind": "shared",
+   "rows": [
+    {
+     "cards1": "AsAh",
+     "cards2": "AdKs",
+     "win1": 0.927967,
+     "win2": 0.058559,
+     "tie": 0.013474,
+     "flop": {
+      "ahead1": 0.98861,
+      "ahead2": 0.01139,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.968286,
+      "ahead2": 0.029695,
+      "even": 0.00202
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsAh",
+     "cards2": "AdKc",
+     "win1": 0.919486,
+     "win2": 0.067988,
+     "tie": 0.012526,
+     "flop": {
+      "ahead1": 0.98861,
+      "ahead2": 0.01139,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.965844,
+      "ahead2": 0.032264,
+      "even": 0.001891
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsAh",
+     "cards2": "AdKd",
+     "win1": 0.872316,
+     "win2": 0.115126,
+     "tie": 0.012558,
+     "flop": {
+      "ahead1": 0.979128,
+      "ahead2": 0.020872,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.938426,
+      "ahead2": 0.05997,
+      "even": 0.001603
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "ak-vs-kk",
+   "h1": "AK",
+   "h2": "KK",
+   "kind": "shared",
+   "rows": [
+    {
+     "cards1": "AsKh",
+     "cards2": "KsKd",
+     "win1": 0.297446,
+     "win2": 0.693783,
+     "tie": 0.008771,
+     "flop": {
+      "ahead1": 0.178712,
+      "ahead2": 0.821288,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.234891,
+      "ahead2": 0.764261,
+      "even": 0.000848
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "KdKc",
+     "win1": 0.295976,
+     "win2": 0.696134,
+     "tie": 0.00789,
+     "flop": {
+      "ahead1": 0.178885,
+      "ahead2": 0.821115,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.234849,
+      "ahead2": 0.764364,
+      "even": 0.000786
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "KhKd",
+     "win1": 0.33694,
+     "win2": 0.654812,
+     "tie": 0.008247,
+     "flop": {
+      "ahead1": 0.20074,
+      "ahead2": 0.79926,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.260659,
+      "ahead2": 0.738632,
+      "even": 0.000709
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "aq-vs-qq",
+   "h1": "AQ",
+   "h2": "QQ",
+   "kind": "shared",
+   "rows": [
+    {
+     "cards1": "AsQh",
+     "cards2": "QsQd",
+     "win1": 0.297,
+     "win2": 0.689698,
+     "tie": 0.013302,
+     "flop": {
+      "ahead1": 0.178712,
+      "ahead2": 0.821288,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.236145,
+      "ahead2": 0.763008,
+      "even": 0.000848
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsQh",
+     "cards2": "QdQc",
+     "win1": 0.295563,
+     "win2": 0.692082,
+     "tie": 0.012355,
+     "flop": {
+      "ahead1": 0.179001,
+      "ahead2": 0.820999,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.236042,
+      "ahead2": 0.763172,
+      "even": 0.000786
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsQs",
+     "cards2": "QhQd",
+     "win1": 0.33654,
+     "win2": 0.651043,
+     "tie": 0.012417,
+     "flop": {
+      "ahead1": 0.201781,
+      "ahead2": 0.798219,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.261795,
+      "ahead2": 0.737496,
+      "even": 0.000709
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "aq-vs-kk",
+   "h1": "AQ",
+   "h2": "KK",
+   "kind": "overcard",
+   "rows": [
+    {
+     "cards1": "AsQh",
+     "cards2": "KsKd",
+     "win1": 0.283673,
+     "win2": 0.712106,
+     "tie": 0.004221,
+     "flop": {
+      "ahead1": 0.173913,
+      "ahead2": 0.826087,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.227649,
+      "ahead2": 0.772351,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsQh",
+     "cards2": "KdKc",
+     "win1": 0.282196,
+     "win2": 0.714384,
+     "tie": 0.003419,
+     "flop": {
+      "ahead1": 0.176457,
+      "ahead2": 0.823543,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.227603,
+      "ahead2": 0.772397,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsQh",
+     "cards2": "KsKh",
+     "win1": 0.277798,
+     "win2": 0.717179,
+     "tie": 0.005022,
+     "flop": {
+      "ahead1": 0.173451,
+      "ahead2": 0.826549,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.22601,
+      "ahead2": 0.77399,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsQh",
+     "cards2": "KhKd",
+     "win1": 0.276321,
+     "win2": 0.719458,
+     "tie": 0.004221,
+     "flop": {
+      "ahead1": 0.175994,
+      "ahead2": 0.824006,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.225964,
+      "ahead2": 0.774036,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsQs",
+     "cards2": "KhKd",
+     "win1": 0.319241,
+     "win2": 0.676827,
+     "tie": 0.003932,
+     "flop": {
+      "ahead1": 0.194265,
+      "ahead2": 0.805735,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.252266,
+      "ahead2": 0.747734,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsQs",
+     "cards2": "KsKh",
+     "win1": 0.313335,
+     "win2": 0.681927,
+     "tie": 0.004737,
+     "flop": {
+      "ahead1": 0.184089,
+      "ahead2": 0.815911,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.246546,
+      "ahead2": 0.753454,
+      "even": 0
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "aj-vs-kk",
+   "h1": "AJ",
+   "h2": "KK",
+   "kind": "overcard",
+   "rows": [
+    {
+     "cards1": "AsJh",
+     "cards2": "KsKd",
+     "win1": 0.287678,
+     "win2": 0.708243,
+     "tie": 0.004079,
+     "flop": {
+      "ahead1": 0.17426,
+      "ahead2": 0.82574,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.22895,
+      "ahead2": 0.77105,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsJh",
+     "cards2": "KdKc",
+     "win1": 0.286143,
+     "win2": 0.710579,
+     "tie": 0.003279,
+     "flop": {
+      "ahead1": 0.176804,
+      "ahead2": 0.823196,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.228898,
+      "ahead2": 0.771102,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsJh",
+     "cards2": "KsKh",
+     "win1": 0.281886,
+     "win2": 0.713234,
+     "tie": 0.004881,
+     "flop": {
+      "ahead1": 0.173624,
+      "ahead2": 0.826376,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.22732,
+      "ahead2": 0.77268,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsJh",
+     "cards2": "KhKd",
+     "win1": 0.28035,
+     "win2": 0.71557,
+     "tie": 0.00408,
+     "flop": {
+      "ahead1": 0.176168,
+      "ahead2": 0.823832,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.227269,
+      "ahead2": 0.772731,
+      "even": 0
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsJs",
+     "cards2": "KhKd",
+     "win1": 0.322874,
+     "win2": 0.673304,
+     "tie": 0.003822,
+     "flop": {
+      "ahead1": 0.195826,
+      "ahead2": 0.804174,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.253505,
+      "ahead2": 0.746495,
+      "even": 0
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsJs",
+     "cards2": "KsKh",
+     "win1": 0.317051,
+     "win2": 0.678322,
+     "tie": 0.004627,
+     "flop": {
+      "ahead1": 0.18565,
+      "ahead2": 0.81435,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.24779,
+      "ahead2": 0.75221,
+      "even": 0
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "ak-vs-aq",
+   "h1": "AK",
+   "h2": "AQ",
+   "kind": "kicker",
+   "rows": [
+    {
+     "cards1": "AsKh",
+     "cards2": "AdQs",
+     "win1": 0.724095,
+     "win2": 0.229069,
+     "tie": 0.046836,
+     "flop": {
+      "ahead1": 0.843605,
+      "ahead2": 0.156395,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.802523,
+      "ahead2": 0.194938,
+      "even": 0.002539
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "AdQh",
+     "win1": 0.723534,
+     "win2": 0.229672,
+     "tie": 0.046794,
+     "flop": {
+      "ahead1": 0.84349,
+      "ahead2": 0.15651,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.802328,
+      "ahead2": 0.195159,
+      "even": 0.002513
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "AhQs",
+     "win1": 0.723096,
+     "win2": 0.229133,
+     "tie": 0.047771,
+     "flop": {
+      "ahead1": 0.84268,
+      "ahead2": 0.15732,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.802441,
+      "ahead2": 0.194897,
+      "even": 0.002662
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "AdQc",
+     "win1": 0.71721,
+     "win2": 0.236888,
+     "tie": 0.045902,
+     "flop": {
+      "ahead1": 0.844068,
+      "ahead2": 0.155932,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.800663,
+      "ahead2": 0.196922,
+      "even": 0.002415
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "AhQd",
+     "win1": 0.716212,
+     "win2": 0.236951,
+     "tie": 0.046836,
+     "flop": {
+      "ahead1": 0.843143,
+      "ahead2": 0.156857,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.800581,
+      "ahead2": 0.19688,
+      "even": 0.002539
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "AhQh",
+     "win1": 0.686445,
+     "win2": 0.268414,
+     "tie": 0.045141,
+     "flop": {
+      "ahead1": 0.834702,
+      "ahead2": 0.165298,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.779561,
+      "ahead2": 0.218126,
+      "even": 0.002313
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "AdQd",
+     "win1": 0.67529,
+     "win2": 0.280616,
+     "tie": 0.044094,
+     "flop": {
+      "ahead1": 0.815853,
+      "ahead2": 0.184147,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.77233,
+      "ahead2": 0.225532,
+      "even": 0.002138
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "AhQd",
+     "win1": 0.733549,
+     "win2": 0.222357,
+     "tie": 0.044094,
+     "flop": {
+      "ahead1": 0.852625,
+      "ahead2": 0.147375,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.80887,
+      "ahead2": 0.188992,
+      "even": 0.002138
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "AhQs",
+     "win1": 0.729625,
+     "win2": 0.225234,
+     "tie": 0.045141,
+     "flop": {
+      "ahead1": 0.84534,
+      "ahead2": 0.15466,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.803818,
+      "ahead2": 0.193869,
+      "even": 0.002313
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "AhQh",
+     "win1": 0.691628,
+     "win2": 0.266085,
+     "tie": 0.042287,
+     "flop": {
+      "ahead1": 0.828111,
+      "ahead2": 0.171889,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.780728,
+      "ahead2": 0.21733,
+      "even": 0.001943
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "ak-vs-aj",
+   "h1": "AK",
+   "h2": "AJ",
+   "kind": "kicker",
+   "rows": [
+    {
+     "cards1": "AsKh",
+     "cards2": "AdJs",
+     "win1": 0.720859,
+     "win2": 0.232429,
+     "tie": 0.046712,
+     "flop": {
+      "ahead1": 0.843432,
+      "ahead2": 0.156568,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.801434,
+      "ahead2": 0.196058,
+      "even": 0.002508
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "AdJh",
+     "win1": 0.720312,
+     "win2": 0.233018,
+     "tie": 0.04667,
+     "flop": {
+      "ahead1": 0.843316,
+      "ahead2": 0.156684,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.801239,
+      "ahead2": 0.196279,
+      "even": 0.002482
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "AhJs",
+     "win1": 0.719817,
+     "win2": 0.232537,
+     "tie": 0.047646,
+     "flop": {
+      "ahead1": 0.842507,
+      "ahead2": 0.157493,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.801346,
+      "ahead2": 0.196022,
+      "even": 0.002631
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "AdJc",
+     "win1": 0.714057,
+     "win2": 0.240165,
+     "tie": 0.045779,
+     "flop": {
+      "ahead1": 0.843721,
+      "ahead2": 0.156279,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.799584,
+      "ahead2": 0.198032,
+      "even": 0.002385
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "AhJd",
+     "win1": 0.713015,
+     "win2": 0.240273,
+     "tie": 0.046712,
+     "flop": {
+      "ahead1": 0.842796,
+      "ahead2": 0.157204,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.799496,
+      "ahead2": 0.197996,
+      "even": 0.002508
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "AhJh",
+     "win1": 0.683505,
+     "win2": 0.271447,
+     "tie": 0.045048,
+     "flop": {
+      "ahead1": 0.833141,
+      "ahead2": 0.166859,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.778533,
+      "ahead2": 0.219185,
+      "even": 0.002282
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "AdJd",
+     "win1": 0.672418,
+     "win2": 0.28358,
+     "tie": 0.044002,
+     "flop": {
+      "ahead1": 0.814292,
+      "ahead2": 0.185708,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.771307,
+      "ahead2": 0.226585,
+      "even": 0.002107
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "AhJd",
+     "win1": 0.730639,
+     "win2": 0.225383,
+     "tie": 0.043978,
+     "flop": {
+      "ahead1": 0.852278,
+      "ahead2": 0.147722,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.807848,
+      "ahead2": 0.190045,
+      "even": 0.002107
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "AhJs",
+     "win1": 0.726661,
+     "win2": 0.228291,
+     "tie": 0.045048,
+     "flop": {
+      "ahead1": 0.845167,
+      "ahead2": 0.154833,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.802785,
+      "ahead2": 0.194933,
+      "even": 0.002282
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "AhJh",
+     "win1": 0.689,
+     "win2": 0.268799,
+     "tie": 0.042201,
+     "flop": {
+      "ahead1": 0.826376,
+      "ahead2": 0.173624,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.779762,
+      "ahead2": 0.218327,
+      "even": 0.001912
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "ak-vs-kq",
+   "h1": "AK",
+   "h2": "KQ",
+   "kind": "kicker",
+   "rows": [
+    {
+     "cards1": "AsKh",
+     "cards2": "KsQh",
+     "win1": 0.749221,
+     "win2": 0.238244,
+     "tie": 0.012535,
+     "flop": {
+      "ahead1": 0.839905,
+      "ahead2": 0.160095,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.795883,
+      "ahead2": 0.203099,
+      "even": 0.001018
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "KdQh",
+     "win1": 0.743032,
+     "win2": 0.245301,
+     "tie": 0.011667,
+     "flop": {
+      "ahead1": 0.838922,
+      "ahead2": 0.161078,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.794234,
+      "ahead2": 0.204805,
+      "even": 0.000961
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "KsQd",
+     "win1": 0.74247,
+     "win2": 0.245863,
+     "tie": 0.011667,
+     "flop": {
+      "ahead1": 0.839443,
+      "ahead2": 0.160557,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.794049,
+      "ahead2": 0.20499,
+      "even": 0.000961
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "KdQs",
+     "win1": 0.742422,
+     "win2": 0.245954,
+     "tie": 0.011624,
+     "flop": {
+      "ahead1": 0.838807,
+      "ahead2": 0.161193,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.794028,
+      "ahead2": 0.205036,
+      "even": 0.000935
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "KdQc",
+     "win1": 0.736281,
+     "win2": 0.25292,
+     "tie": 0.010799,
+     "flop": {
+      "ahead1": 0.83846,
+      "ahead2": 0.16154,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.792399,
+      "ahead2": 0.206696,
+      "even": 0.000905
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "KsQs",
+     "win1": 0.708901,
+     "win2": 0.278934,
+     "tie": 0.012165,
+     "flop": {
+      "ahead1": 0.832678,
+      "ahead2": 0.167322,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.774787,
+      "ahead2": 0.224268,
+      "even": 0.000946
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKh",
+     "cards2": "KdQd",
+     "win1": 0.693267,
+     "win2": 0.295547,
+     "tie": 0.011186,
+     "flop": {
+      "ahead1": 0.819322,
+      "ahead2": 0.180678,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.766482,
+      "ahead2": 0.232681,
+      "even": 0.000838
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "KhQd",
+     "win1": 0.751502,
+     "win2": 0.237288,
+     "tie": 0.011209,
+     "flop": {
+      "ahead1": 0.847074,
+      "ahead2": 0.152926,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.800786,
+      "ahead2": 0.198376,
+      "even": 0.000838
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "KhQs",
+     "win1": 0.747444,
+     "win2": 0.240391,
+     "tie": 0.012165,
+     "flop": {
+      "ahead1": 0.840715,
+      "ahead2": 0.159285,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.795704,
+      "ahead2": 0.203351,
+      "even": 0.000946
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsKs",
+     "cards2": "KhQh",
+     "win1": 0.708488,
+     "win2": 0.279916,
+     "tie": 0.011596,
+     "flop": {
+      "ahead1": 0.827821,
+      "ahead2": 0.172179,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.774859,
+      "ahead2": 0.22435,
+      "even": 0.000791
+     },
+     "combos": 12
+    }
+   ]
+  },
+  {
+   "slug": "aq-vs-aj",
+   "h1": "AQ",
+   "h2": "AJ",
+   "kind": "kicker",
+   "rows": [
+    {
+     "cards1": "AsQh",
+     "cards2": "AdJs",
+     "win1": 0.713578,
+     "win2": 0.228423,
+     "tie": 0.057999,
+     "flop": {
+      "ahead1": 0.843548,
+      "ahead2": 0.156452,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.801778,
+      "ahead2": 0.194943,
+      "even": 0.003279
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsQh",
+     "cards2": "AdJh",
+     "win1": 0.713066,
+     "win2": 0.228982,
+     "tie": 0.057953,
+     "flop": {
+      "ahead1": 0.843432,
+      "ahead2": 0.156568,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.801588,
+      "ahead2": 0.195159,
+      "even": 0.003253
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsQh",
+     "cards2": "AhJs",
+     "win1": 0.712498,
+     "win2": 0.228443,
+     "tie": 0.059058,
+     "flop": {
+      "ahead1": 0.842623,
+      "ahead2": 0.157377,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.801701,
+      "ahead2": 0.194897,
+      "even": 0.003402
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsQh",
+     "cards2": "AdJc",
+     "win1": 0.706862,
+     "win2": 0.236212,
+     "tie": 0.056926,
+     "flop": {
+      "ahead1": 0.84349,
+      "ahead2": 0.15651,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.799784,
+      "ahead2": 0.19706,
+      "even": 0.003156
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsQh",
+     "cards2": "AhJd",
+     "win1": 0.705782,
+     "win2": 0.236233,
+     "tie": 0.057985,
+     "flop": {
+      "ahead1": 0.842565,
+      "ahead2": 0.157435,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.799707,
+      "ahead2": 0.197014,
+      "even": 0.003279
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsQh",
+     "cards2": "AhJh",
+     "win1": 0.676182,
+     "win2": 0.267725,
+     "tie": 0.056093,
+     "flop": {
+      "ahead1": 0.832852,
+      "ahead2": 0.167148,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.778544,
+      "ahead2": 0.218543,
+      "even": 0.002914
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsQh",
+     "cards2": "AdJd",
+     "win1": 0.665368,
+     "win2": 0.279748,
+     "tie": 0.054884,
+     "flop": {
+      "ahead1": 0.813945,
+      "ahead2": 0.186055,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.771354,
+      "ahead2": 0.225907,
+      "even": 0.002739
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsQs",
+     "cards2": "AhJd",
+     "win1": 0.723214,
+     "win2": 0.221888,
+     "tie": 0.054898,
+     "flop": {
+      "ahead1": 0.852394,
+      "ahead2": 0.147606,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.808089,
+      "ahead2": 0.189172,
+      "even": 0.002739
+     },
+     "combos": 24
+    },
+    {
+     "cards1": "AsQs",
+     "cards2": "AhJs",
+     "win1": 0.719363,
+     "win2": 0.224544,
+     "tie": 0.056093,
+     "flop": {
+      "ahead1": 0.845398,
+      "ahead2": 0.154602,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.803217,
+      "ahead2": 0.193869,
+      "even": 0.002914
+     },
+     "combos": 12
+    },
+    {
+     "cards1": "AsQs",
+     "cards2": "AhJh",
+     "win1": 0.681721,
+     "win2": 0.265423,
+     "tie": 0.052856,
+     "flop": {
+      "ahead1": 0.823254,
+      "ahead2": 0.176746,
+      "even": 0
+     },
+     "turn": {
+      "ahead1": 0.779849,
+      "ahead2": 0.217746,
+      "even": 0.002405
+     },
+     "combos": 12
+    }
+   ]
+  }
+ ]
+}

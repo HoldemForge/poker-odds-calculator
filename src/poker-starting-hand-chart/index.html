@@ -31,6 +31,7 @@
 <link rel="preload" href="/calc/fonts/cinzel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/calc/base.css">
 <link rel="stylesheet" href="/calc/calc.css">
+<link rel="stylesheet" href="/calc/matchups.css">
 <link rel="stylesheet" href="/calc/chart.css">
 <link rel="stylesheet" href="/calc/chart-prerender.css">
 <link rel="modulepreload" href="/calc/chart-data.js">
@@ -157,6 +158,22 @@ calculateRangeEquity(
   </div>
 </section>
 
+<section id="matchups">
+  <div class="wrap">
+    <h2>Common matchups</h2>
+    <p class="lead">Exact preflop odds for the hands that most often meet all in, with every suit combination dealt out.</p>
+    <ul class="mu-list">
+      <li><a href="/preflop-odds/aa-vs-kk/">AA vs KK</a></li>
+      <li><a href="/preflop-odds/ak-vs-qq/">AK vs QQ</a></li>
+      <li><a href="/preflop-odds/ak-vs-kk/">AK vs KK</a></li>
+      <li><a href="/preflop-odds/ak-vs-jj/">AK vs JJ</a></li>
+      <li><a href="/preflop-odds/aq-vs-kk/">AQ vs KK</a></li>
+      <li><a href="/preflop-odds/ak-vs-aq/">AK vs AQ</a></li>
+    </ul>
+    <div class="ways"><a class="btn line" href="/preflop-odds/">All 19 matchups</a></div>
+  </div>
+</section>
+
 <section id="platform" class="more">
   <div class="wrap">
     <p class="kicker">From the makers of this chart</p>
@@ -175,6 +192,7 @@ calculateRangeEquity(
       <a href="https://github.com/HoldemForge/texas-holdem-source-code" rel="noopener">GitHub</a>
       <a href="/poker-odds-calculator/">Odds calculator</a>
       <a href="/poker-starting-hand-chart/" aria-current="page">Starting hand chart</a>
+      <a href="/preflop-odds/">Preflop odds</a>
       <a href="/zh/poker-starting-hand-chart/" hreflang="zh-Hans" lang="zh-CN">中文</a>
     </div>
   </div>
