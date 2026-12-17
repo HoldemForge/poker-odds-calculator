@@ -105,7 +105,7 @@ ${alt}<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:url" content="${SITE}${url}">
 <meta property="og:title" content="${esc(title.replace(/ \| HoldemForge$/, ''))}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}/calc/img/og-${lang === 'en' ? 'en' : 'zh'}-v2.jpg">
+<meta property="og:image" content="${SITE}/calc/img/og-${lang === 'en' ? 'en' : 'zh'}-v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="${og}">
