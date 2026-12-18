@@ -4,6 +4,13 @@
 
 **在线使用：https://holdemforge.com/zh/poker-odds-calculator/**
 
+<p>
+  <a href="https://holdemforge.com/zh/poker-odds-calculator/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-holdemforge.com-C8963E?style=flat-square" alt="在线试用"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-2E7D32?style=flat-square" alt="许可证：MIT"></a>
+  <img src="https://img.shields.io/badge/PWA-%E5%8F%AF%E5%AE%89%E8%A3%85_%C2%B7_%E5%8F%AF%E7%A6%BB%E7%BA%BF-5A0FC8?style=flat-square" alt="可安装、可离线使用">
+  <a href="https://github.com/HoldemForge/holdem-core"><img src="https://img.shields.io/badge/%E5%9F%BA%E4%BA%8E-holdem--core-555555?style=flat-square" alt="基于 holdem-core"></a>
+</p>
+
 [English](README.md) · [繁體中文](README.zh-Hant.md)
 
 <a href="https://holdemforge.com/zh/poker-odds-calculator/"><img src="docs/odds-calculator.gif" alt="胜率计算器：翻牌前 AA 对 KK，翻牌发出一张 K 后胜率反转" width="720"></a>
@@ -17,6 +24,9 @@
 - **2 到 9 位玩家**，可加翻牌、转牌、河牌和死牌。
 - **结果精确**：手牌已知时逐一计算所有可能的发牌。两人翻牌前，德州共 1,712,304 种，短牌 201,376 种，奥马哈 1,086,008 种。只有超过两百万种时才改用蒙特卡洛估算，页面上会写明。
 - **手牌范围**（德州和短牌）：在 13×13 的手牌矩阵里点选或按住拖动（短牌是 9×9），也可以按强弱一键选「前 X%」的起手牌；会打字的也能直接输入 `QQ+`、`AKs`、`ATs+`、`99-66`、`T9s-65s`、具体的一手牌如 `AsKs`，以及 `random`。矩阵和输入框互相同步。
+
+  <img src="docs/screenshot-ranges-zh.png" alt="范围对范围：翻牌 K-7-2，QQ+, AKs 对 JJ-99, AQs 权益 92.84%，逐一计算全部 365,310 种组合" width="320">
+
 - **不上传**：计算在你自己的设备上完成，选的牌不会离开设备，也不用注册。
 - **可安装、断网能用**：带 Web App 清单和 Service Worker，添加到主屏幕或桌面后，打开是全屏的，没有网络也照样能算。
 - **方便分享**：网址会记住玩法，如 `?game=short-deck`、`?game=omaha`。

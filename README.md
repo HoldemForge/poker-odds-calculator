@@ -4,6 +4,13 @@
 
 **Try it: https://holdemforge.com/poker-odds-calculator/**
 
+<p>
+  <a href="https://holdemforge.com/poker-odds-calculator/"><img src="https://img.shields.io/badge/try_it-online-C8963E?style=flat-square" alt="Try it online"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2E7D32?style=flat-square" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/PWA-installable_%C2%B7_offline-5A0FC8?style=flat-square" alt="Installable web app, works offline">
+  <a href="https://github.com/HoldemForge/holdem-core"><img src="https://img.shields.io/badge/built_on-holdem--core-555555?style=flat-square" alt="Built on holdem-core"></a>
+</p>
+
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md)
 
 <a href="https://holdemforge.com/poker-odds-calculator/"><img src="docs/odds-calculator.gif" alt="Odds calculator: aces against kings before the flop, then a king on the flop" width="720"></a>
@@ -14,9 +21,14 @@
 
   ![Omaha odds: a set against a wrap on the flop](docs/screenshot-omaha-en.png)
 
+  <img src="docs/screenshot-short-deck-en.png" alt="Short Deck odds on a phone: aces against kings before the flop, 74.26% to 25.74%" width="320">
+
 - **2 to 9 players**, with an optional flop, turn or river and dead cards.
 - **Exact results.** With known hands every possible runout is counted: two players before the flop is 1,712,304 runouts in Hold'em, 201,376 in Short Deck and 1,086,008 in Omaha. A Monte Carlo estimate is used only above two million runouts, and the page says when.
 - **Hand ranges** in Hold'em and Short Deck: pick them on a 13 × 13 hand grid (9 × 9 in Short Deck) by clicking or dragging across cells, or take the top X% of starting hands by strength in one move; or type `QQ+`, `AKs`, `ATs+`, `99-66`, `T9s-65s`, exact hands such as `AsKs`, and `random`. The grid and the text stay in step.
+
+  <img src="docs/screenshot-ranges-en.png" alt="Range against range on a K-7-2 flop: QQ+, AKs has 92.84% equity against JJ-99, AQs, all 365,310 combinations checked" width="320">
+
 - **Private.** The calculation runs on your own device; the cards you pick never leave it. No sign-up.
 - **Installable and offline.** A web app manifest and a service worker: add it to your home screen or desktop, and it opens full screen and keeps working without a connection.
 - **Shareable.** The address keeps the game: `?game=short-deck` or `?game=omaha`.
