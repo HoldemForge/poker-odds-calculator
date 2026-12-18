@@ -13,6 +13,7 @@ Requires Node.js 20 or later.
 ```sh
 npm ci
 npm run dev        # build into dist/ and serve it on http://localhost:8080/
+npm test           # build, then check every page and the data (run this before a pull request)
 ```
 
 The README's [Develop](README.md#develop) section lists where everything lives.

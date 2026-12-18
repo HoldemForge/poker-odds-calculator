@@ -7,6 +7,7 @@
 <p>
   <a href="https://holdemforge.com/poker-odds-calculator/"><img src="https://img.shields.io/badge/try_it-online-C8963E?style=flat-square" alt="Try it online"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2E7D32?style=flat-square" alt="License: MIT"></a>
+  <a href="https://github.com/HoldemForge/poker-odds-calculator/actions/workflows/ci.yml"><img src="https://github.com/HoldemForge/poker-odds-calculator/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/PWA-installable_%C2%B7_offline-5A0FC8?style=flat-square" alt="Installable web app, works offline">
   <a href="https://github.com/HoldemForge/holdem-core"><img src="https://img.shields.io/badge/built_on-holdem--core-555555?style=flat-square" alt="Built on holdem-core"></a>
 </p>
@@ -53,6 +54,7 @@ Requires Node.js 20 or later.
 ```sh
 npm ci
 npm run dev        # build into dist/ and serve it on http://localhost:8080/
+npm test           # build, then check every page and the data
 ```
 
 `npm run build` writes `dist/`, laid out as it is served on holdemforge.com:
@@ -71,6 +73,7 @@ npm run dev        # build into dist/ and serve it on http://localhost:8080/
 | `src/calc/chart-data.js` | The chart's numbers, written by `node scripts/chart-data.mjs [path to poker-starting-hand-equity]` |
 | `src/sw.js` | Service worker template; the build writes one next to each page with the list of files to keep offline and a version hash |
 | `scripts/build.mjs`, `scripts/serve.mjs` | Build, and a local server with the same Content-Security-Policy as the live site |
+| `test/` | Checks run by `npm test` and on every push: canonical links, language alternates, structured data, no inline styles or scripts, links and assets, the pre-rendered chart, the service worker file lists, and the chart and matchup data |
 
 The pages and scripts are copied as they are, plus holdem-core's ES module build from `node_modules`. The live site's Content-Security-Policy allows no inline scripts or styles, and the local server enforces the same, so anything it would block shows up while you develop.
 

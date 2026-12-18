@@ -7,6 +7,7 @@
 <p>
   <a href="https://holdemforge.com/zh/poker-odds-calculator/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-holdemforge.com-C8963E?style=flat-square" alt="在线试用"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-2E7D32?style=flat-square" alt="许可证：MIT"></a>
+  <a href="https://github.com/HoldemForge/poker-odds-calculator/actions/workflows/ci.yml"><img src="https://github.com/HoldemForge/poker-odds-calculator/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/PWA-%E5%8F%AF%E5%AE%89%E8%A3%85_%C2%B7_%E5%8F%AF%E7%A6%BB%E7%BA%BF-5A0FC8?style=flat-square" alt="可安装、可离线使用">
   <a href="https://github.com/HoldemForge/holdem-core"><img src="https://img.shields.io/badge/%E5%9F%BA%E4%BA%8E-holdem--core-555555?style=flat-square" alt="基于 holdem-core"></a>
 </p>
@@ -51,6 +52,7 @@
 ```sh
 npm ci
 npm run dev        # 构建到 dist/，并在 http://localhost:8080/ 打开
+npm test           # 构建，再检查每个页面和数据
 ```
 
 `npm run build` 生成 `dist/`，目录结构与 holdemforge.com 上的网址一致：
@@ -69,6 +71,7 @@ npm run dev        # 构建到 dist/，并在 http://localhost:8080/ 打开
 | `src/calc/chart-data.js` | 胜率表的数据，由 `node scripts/chart-data.mjs [poker-starting-hand-equity 的路径]` 生成 |
 | `src/sw.js` | Service Worker 模板；构建时在每个页面旁写一份，带离线要缓存的文件清单和版本号 |
 | `scripts/build.mjs`、`scripts/serve.mjs` | 构建脚本，以及与线上相同安全策略（CSP）的本地服务器 |
+| `test/` | `npm test` 和每次推送时自动运行的检查：规范网址、语言互指、结构化数据、没有行内样式和脚本、链接和资源文件、起手牌表预渲染、离线缓存清单、胜率表和对局数据 |
 
 页面和脚本原样复制，再加上 `node_modules` 里 holdem-core 的 ES 模块。线上的安全策略不允许内联脚本和内联样式，本地服务器也一样，开发时就能发现会被拦下的写法。
 
